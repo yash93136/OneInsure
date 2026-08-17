@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
-import '../widgets/common_widgets.dart';
+import '../../theme/app_theme.dart';
+import '../../widgets/common_widgets.dart';
+import '../policy/add_policy_screen.dart';
 
 class PolicyItem {
   final String emoji;
@@ -107,6 +108,15 @@ class _VaultScreenState extends State<VaultScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.bg,
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const AddPolicyScreen()),
+        ),
+        backgroundColor: context.accent,
+        shape: const CircleBorder(),
+        child: const Icon(Icons.add_rounded, color: Colors.white),
+      ),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
-import 'ai_chat_screen.dart';
+import '../../theme/app_theme.dart';
+import '../ai_chat_screen.dart';
 
 class SahayScreen extends StatefulWidget {
   const SahayScreen({super.key});

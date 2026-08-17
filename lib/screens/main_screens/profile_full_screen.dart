@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
-import '../theme/theme_controller.dart';
-import '../widgets/common_widgets.dart';
+import '../../theme/app_theme.dart';
+import '../../theme/theme_controller.dart';
+import '../../widgets/common_widgets.dart';
 
 class ProfileFullScreen extends StatefulWidget {
   const ProfileFullScreen({super.key});

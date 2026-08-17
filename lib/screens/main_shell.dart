@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
-import 'home_tab_screen.dart';
-import 'vault_screen.dart';
-import 'sahay_screen.dart';
-import 'learn_screen.dart';
-import 'profile_full_screen.dart';
+import 'main_screens/home_tab_screen.dart';
+import 'main_screens/vault_screen.dart';
+import 'main_screens/sahay_screen.dart';
+import 'main_screens/learn_screen.dart';
+import 'main_screens/profile_full_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -22,6 +22,7 @@ class _MainShellState extends State<MainShell> {
       HomeScreen(
         onVaultTap: () => setState(() => _currentIndex = 1),
         onSahayTap: () => setState(() => _currentIndex = 2),
+        onLearnTap: () => setState(() => _currentIndex = 3),
       ),
       const VaultScreen(),
       const SahayScreen(),

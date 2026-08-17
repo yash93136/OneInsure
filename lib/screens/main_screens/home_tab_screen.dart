@@ -7,8 +7,9 @@ import 'package:oneinsure/screens/protection_score_flow/protection_score_flow.da
 import 'package:oneinsure/theme/app_theme.dart';
 import 'package:oneinsure/widgets/expert_card.dart';
 import 'package:oneinsure/widgets/quickaction_card.dart';
-import 'adviso_rlist_screen.dart';
-import 'policy/policy_detail_screen.dart';
+import '../adviso_rlist_screen.dart';
+import '../policy/policy_detail_screen.dart';
+import '../video_detail/video_detail_screen.dart';
 
 // NOTE: uses the `google_fonts` package for Plus Jakarta Sans.
 // Add `google_fonts: ^6.2.1` (or latest) to pubspec.yaml dependencies.
@@ -16,7 +17,8 @@ import 'policy/policy_detail_screen.dart';
 class HomeScreen extends StatefulWidget {
   final VoidCallback? onVaultTap;
   final VoidCallback? onSahayTap;
-  const HomeScreen({super.key, this.onVaultTap, this.onSahayTap});
+  final VoidCallback? onLearnTap;
+  const HomeScreen({super.key, this.onVaultTap, this.onSahayTap, this.onLearnTap});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -775,12 +777,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _expertCard() {
     return ExpertCard(
       onMeeting: () {
-        // Navigator.push(
-        //   context,
-        //   MaterialPageRoute(
-        //     builder: (_) => const RequestMeetingScreen(),
-        //   ),
-        // );
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const AdvisorListScreen(),
+          ),
+        );
       },
     );
   }
@@ -1100,7 +1102,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
                 const Spacer(),
-                Container(
+                GestureDetector(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const VideoDetailScreen()),
+                  ),
+                  child: Container(
                   height: 32,
                   padding: const EdgeInsets.symmetric(horizontal: 9),
                   decoration: BoxDecoration(
@@ -1115,7 +1122,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         size: 14,
                       ),
                       const SizedBox(width: 4),
-                      Text(
+                      GestureDetector(
+                        onTap: widget.onLearnTap,
+                        child: Text(
                         'All videos',
                         style: TextStyle(
                           color: context.accent,
@@ -1123,8 +1132,10 @@ class _HomeScreenState extends State<HomeScreen> {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
+                      ),
                     ],
                   ),
+                ),
                 ),
               ],
             ),
@@ -1157,7 +1168,12 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _video(String category, String title, String duration, IconData icon) {
-    return Container(
+    return GestureDetector(
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const VideoDetailScreen()),
+      ),
+      child: Container(
       width: 173,
       decoration: BoxDecoration(
         color: context.card,
@@ -1243,6 +1259,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
+    ),
     );
   }
 
