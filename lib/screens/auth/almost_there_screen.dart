@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:oneinsure/screens/main_shell.dart';
-import '../theme/app_theme.dart';
-import '../widgets/common_widgets.dart';
+import '../../theme/app_theme.dart';
+import '../../widgets/common_widgets.dart';
 
 /// Onboarding step: collect Full Name + Date of Birth.
 /// Matches the "Almost there" screen — works in both dark & light themes
@@ -10,19 +10,16 @@ class AlmostThereScreen extends StatefulWidget {
   final VoidCallback? onGetStarted;
   final VoidCallback? onSkip;
 
-  const AlmostThereScreen({
-    super.key,
-    this.onGetStarted,
-    this.onSkip,
-  });
+  const AlmostThereScreen({super.key, this.onGetStarted, this.onSkip});
 
   @override
   State<AlmostThereScreen> createState() => _AlmostThereScreenState();
 }
 
 class _AlmostThereScreenState extends State<AlmostThereScreen> {
-  final TextEditingController _nameController =
-      TextEditingController(text: 'Arjun Sharma');
+  final TextEditingController _nameController = TextEditingController(
+    text: 'Arjun Sharma',
+  );
   final TextEditingController _dobController = TextEditingController();
 
   @override
@@ -59,25 +56,41 @@ class _AlmostThereScreenState extends State<AlmostThereScreen> {
               const SizedBox(height: 28),
               const StepProgressBar(currentStep: 3),
               const SizedBox(height: 28),
-              Text('Almost there',
-                  style: Theme.of(context).textTheme.headlineMedium),
+              Text(
+                'Almost there',
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
               const SizedBox(height: 10),
               Text(
                 'Tell us your name and date of birth to set up your account.',
-                style: TextStyle(color: context.textSecondary, fontSize: 15.5, height: 1.4),
+                style: TextStyle(
+                  color: context.textSecondary,
+                  fontSize: 15.5,
+                  height: 1.4,
+                ),
               ),
               const SizedBox(height: 28),
 
-              Text('Full Name',
-                  style: TextStyle(
-                      color: context.textPrimary, fontSize: 14, fontWeight: FontWeight.w600)),
+              Text(
+                'Full Name',
+                style: TextStyle(
+                  color: context.textPrimary,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
               const SizedBox(height: 8),
               AppTextField(controller: _nameController, hint: 'Your name'),
               const SizedBox(height: 22),
 
-              Text('Date of Birth',
-                  style: TextStyle(
-                      color: context.textPrimary, fontSize: 14, fontWeight: FontWeight.w600)),
+              Text(
+                'Date of Birth',
+                style: TextStyle(
+                  color: context.textPrimary,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
               const SizedBox(height: 8),
               AppTextField(
                 controller: _dobController,
@@ -97,15 +110,16 @@ class _AlmostThereScreenState extends State<AlmostThereScreen> {
               PrimaryButton(
                 label: 'Get Started 🛡️',
                 onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const MainShell()),
-                  );
+                  Navigator.of(
+                    context,
+                  ).push(MaterialPageRoute(builder: (_) => const MainShell()));
                 },
               ),
               const SizedBox(height: 16),
               Center(
                 child: GestureDetector(
-                  onTap: widget.onSkip ??
+                  onTap:
+                      widget.onSkip ??
                       () {
                         Navigator.of(context).push(
                           MaterialPageRoute(builder: (_) => const MainShell()),
@@ -113,7 +127,10 @@ class _AlmostThereScreenState extends State<AlmostThereScreen> {
                       },
                   child: Text(
                     'Skip for now',
-                    style: TextStyle(color: context.textSecondary, fontWeight: FontWeight.w600),
+                    style: TextStyle(
+                      color: context.textSecondary,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ),

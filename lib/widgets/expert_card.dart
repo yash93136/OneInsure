@@ -83,179 +83,175 @@ class _ExpertCardState extends State<ExpertCard>
   // FRONT
   // ============================================================
 
-  Widget _frontCard(BuildContext context) {
-    return Container(
-      height: 109,
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(25, 17, 25, 15),
-      decoration: BoxDecoration(
-        color: context.isDark
-            ? const Color(0xFF14210D)
-            : const Color(0xFFF1F6EA),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: context.isDark
-              ? const Color(0xFF28551C)
-              : const Color(0xFFD6E7CA),
-        ),
+ Widget _frontCard(BuildContext context) {
+  final isDark = context.isDark;
+
+  return Container(
+    height: 120,
+    width: double.infinity,
+    padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
+    decoration: BoxDecoration(
+      color: isDark
+          ? const Color(0xFF101C0B)
+          : const Color(0xFFF0F1FF),
+      borderRadius: BorderRadius.circular(20),
+      border: Border.all(
+        color: isDark
+            ? const Color(0xFF254C1C)
+            : const Color(0xFFC9CAE8),
+        width: 1,
       ),
-      child: Stack(
-        children: [
-          // ----------------------------------------------------
-          // TITLE + DESCRIPTION
-          // ----------------------------------------------------
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Talk to an Expert',
-                style: TextStyle(
-                  color: context.isDark
-                      ? const Color(0xFFF4F6F4)
-                      : const Color(0xFF171A2E),
-                  fontSize: 14,
-                  height: 1.1,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-
-              const SizedBox(height: 8),
-
-              Text(
-                'Free consultation. No pressure, no wallet\n'
-                'needed.',
-                style: TextStyle(
-                  color: context.isDark
-                      ? const Color(0xFF9EADBE)
-                      : const Color(0xFF6E7180),
-                  fontSize: 11,
-                  height: 1.45,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-            ],
-          ),
-
-          // ----------------------------------------------------
-          // HANDSHAKE
-          // ----------------------------------------------------
-          const Positioned(
-            right: 0,
-            top: 1,
-            child: Text('🤝', style: TextStyle(fontSize: 34)),
-          ),
-
-          // ----------------------------------------------------
-          // TAP TO LEARN
-          // ----------------------------------------------------
-          Positioned(
-            right: 0,
-            bottom: 0,
-            child: Text(
-              'tap to learn more',
+    ),
+    child: Stack(
+      children: [
+        // ================= TITLE + DESCRIPTION =================
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Talk to an Expert',
               style: TextStyle(
-                color: context.isDark
-                    ? const Color(0xFF53645A)
-                    : const Color(0xFF8B9286),
-                fontSize: 7,
-                fontWeight: FontWeight.w400,
+                color: isDark
+                    ? const Color(0xFFF4F6F4)
+                    : const Color(0xFF11172D),
+                fontSize: 15,
+                height: 1.15,
+                fontWeight: FontWeight.w800,
               ),
             ),
-          ),
-        ],
-      ),
-    );
-  }
 
-  // ============================================================
-  // BACK
-  // ============================================================
+            const SizedBox(height: 6),
 
-  Widget _backCard(BuildContext context) {
-    return Container(
-      height: 109,
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(25, 13, 25, 12),
-      decoration: BoxDecoration(
-        color: context.isDark
-            ? const Color(0xFF14210D)
-            : const Color(0xFFF1F6EA),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: context.isDark
-              ? const Color(0xFF28551C)
-              : const Color(0xFFD6E7CA),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // --------------------------------------------------
-          // TITLE
-          // --------------------------------------------------
-          Text(
-            "Why it's free",
-            style: TextStyle(
-              color: context.isDark
-                  ? const Color(0xFF20C56A)
-                  : const Color(0xFF159A4C),
-              fontSize: 15,
-              height: 1,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-
-          const SizedBox(height: 6),
-
-          // --------------------------------------------------
-          // DESCRIPTION
-          // --------------------------------------------------
-          Expanded(
-            child: Text(
-              'We only earn a commission if you buy a policy through '
-              'us — and only with your consent. Every conversation '
-              'is free, no timer, no pressure.',
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
+            Text(
+              isDark
+                  ? 'Free consultation. No pressure, no wallet\nneeded.'
+                  : 'Free · No pressure · No wallet needed',
               style: TextStyle(
-                color: context.isDark
+                color: isDark
                     ? const Color(0xFF9EADBE)
-                    : const Color(0xFF6E7180),
-                fontSize: 9,
-                height: 1.25,
+                    : const Color(0xFF526078),
+                fontSize: 12,
+                height: 1.3,
                 fontWeight: FontWeight.w400,
               ),
             ),
+          ],
+        ),
+
+        // ================= HANDSHAKE =================
+        Positioned(
+          right: 0,
+          top: 1,
+          child: const Text(
+            '🤝',
+            style: TextStyle(
+              fontSize: 34,
+            ),
           ),
+        ),
 
-          const SizedBox(height: 5),
+        // ================= TAP TO LEARN =================
+        Positioned(
+          right: 0,
+          bottom: 0,
+          child: Text(
+            'tap to learn more',
+            style: TextStyle(
+              color: isDark
+                  ? const Color(0xFF53645A)
+                  : const Color(0xFF94A2BC),
+              fontSize: 9,
+              height: 1,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
 
-          // --------------------------------------------------
-          // REQUEST MEETING
-          // --------------------------------------------------
-          GestureDetector(
-            onTap: widget.onMeeting,
-            child: Container(
-              width: double.infinity,
-              height: 30,
-              decoration: BoxDecoration(
-                color: const Color(0xFF20C56A),
-                borderRadius: BorderRadius.circular(9),
-              ),
-              alignment: Alignment.center,
-              child: const Text(
-                'Request a Meeting →',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 10.5,
-                  height: 1,
-                  fontWeight: FontWeight.w700,
-                ),
+
+ Widget _backCard(BuildContext context) {
+  final isDark = context.isDark;
+
+  return Container(
+    height: 120,
+    width: double.infinity,
+    padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
+    decoration: BoxDecoration(
+      color: isDark
+          ? const Color(0xFF101C0B)
+          : const Color(0xFFF0F1FF),
+      borderRadius: BorderRadius.circular(20),
+      border: Border.all(
+        color: isDark
+            ? const Color(0xFF254C1C)
+            : const Color(0xFFC9CAE8),
+        width: 1,
+      ),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Why it's free",
+          style: TextStyle(
+            color: isDark
+                ? const Color(0xFF20C56A)
+                : const Color(0xFF159A4C),
+            fontSize: 15,
+            height: 1,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+
+        const SizedBox(height: 6),
+
+        Expanded(
+          child: Text(
+            'We only earn a commission if you buy a policy through '
+            'us — and only with your consent. Every conversation '
+            'is free, no timer, no pressure.',
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: isDark
+                  ? const Color(0xFF9EADBE)
+                  : const Color(0xFF526078),
+              fontSize: 9,
+              height: 1.25,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+        ),
+
+        const SizedBox(height: 5),
+
+        GestureDetector(
+          onTap: widget.onMeeting,
+          child: Container(
+            width: double.infinity,
+            height: 30,
+            decoration: BoxDecoration(
+              color: const Color(0xFF20C56A),
+              borderRadius: BorderRadius.circular(9),
+            ),
+            alignment: Alignment.center,
+            child: const Text(
+              'Request a Meeting →',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 10.5,
+                height: 1,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
-        ],
-      ),
-    );
-  }
+        ),
+      ],
+    ),
+  );
 }
+    }

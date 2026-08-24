@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:oneinsure/data/mock_advisors.dart';
 import 'package:oneinsure/screens/ai_chat_screen.dart';
-import 'package:oneinsure/screens/call_screen.dart';
 import 'package:oneinsure/widgets/advisor_card.dart';
 import 'package:oneinsure/widgets/section_chip.dart';
 import '../theme/app_theme.dart';

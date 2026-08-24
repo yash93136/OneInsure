@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../theme/app_theme.dart';
 
 /// Top logo: gradient key icon + "OneInsure" wordmark
@@ -42,9 +43,10 @@ class OneInsureLogo extends StatelessWidget {
 }
 
 /// 3-segment step progress bar used across onboarding screens.
-class StepProgressBar extends StatelessWidget {
+/// Active step is tall; completed/upcoming steps are short — animated.
+class StepProgressBar extends StatefulWidget {
   final int totalSteps;
-  final int currentStep; // 1-indexed, filled up to & including this step
+  final int currentStep; // 1-indexed
 
   const StepProgressBar({
     super.key,
@@ -53,17 +55,26 @@ class StepProgressBar extends StatelessWidget {
   });
 
   @override
+  State<StepProgressBar> createState() => _StepProgressBarState();
+}
+
+class _StepProgressBarState extends State<StepProgressBar> {
+  @override
   Widget build(BuildContext context) {
     return Row(
-      children: List.generate(totalSteps, (i) {
-        final filled = i < currentStep;
-        return Expanded(
-          child: Container(
-            margin: EdgeInsets.only(right: i == totalSteps - 1 ? 0 : 8),
-            height: 4,
+      children: List.generate(widget.totalSteps, (i) {
+        final isActive = i == widget.currentStep - 1;
+        final isFilled = i < widget.currentStep;
+        return Flexible(
+          flex: isActive ? 2 : 1,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 400),
+            curve: Curves.easeInOut,
+            margin: EdgeInsets.only(right: i == widget.totalSteps - 1 ? 0 : 8),
+            height: 6,
             decoration: BoxDecoration(
-              color: filled ? context.accent : context.cardBorder,
-              borderRadius: BorderRadius.circular(4),
+              color: isFilled ? context.accent : context.cardBorder,
+              borderRadius: BorderRadius.circular(6),
             ),
           ),
         );
@@ -87,34 +98,61 @@ class PrimaryButton extends StatelessWidget {
     this.filled = true,
   });
 
+  bool get _enabled => onPressed != null;
+
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeInOut,
       width: double.infinity,
       height: 58,
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: context.accent,
-          foregroundColor: context.isDark ? Colors.black87 : Colors.white,
-          disabledBackgroundColor: context.accent.withOpacity(0.55),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          elevation: 0,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              label,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-            ),
-            if (icon != null) ...[
-              const SizedBox(width: 8),
-              Icon(icon, size: 18),
+      decoration: BoxDecoration(
+        color: _enabled
+            ? context.accent
+            : (context.isDark
+                ? const Color(0xFF2A2A2A)
+                : const Color(0xFFE8E8E8)),
+        borderRadius: BorderRadius.circular(16),
+        border: _enabled
+            ? null
+            : Border.all(
+                color: context.isDark
+                    ? const Color(0xFF3A3A3A)
+                    : const Color(0xFFD0D0D0),
+              ),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(16),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: _enabled
+                      ? (context.isDark ? Colors.black87 : Colors.white)
+                      : (context.isDark
+                          ? const Color(0xFF555555)
+                          : const Color(0xFFAAAAAA)),
+                ),
+              ),
+              if (icon != null && _enabled) ...[
+                const SizedBox(width: 8),
+                Icon(
+                  icon,
+                  size: 18,
+                  color: context.isDark ? Colors.black87 : Colors.white,
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
@@ -341,6 +379,10 @@ class AppTextField extends StatelessWidget {
   final TextInputType keyboardType;
   final bool readOnly;
   final VoidCallback? onTap;
+  final int? maxLength;
+  final bool highlighted;
+  final List<TextInputFormatter>? inputFormatters;
+  final ValueChanged<String>? onChanged;
 
   const AppTextField({
     super.key,
@@ -350,15 +392,24 @@ class AppTextField extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.readOnly = false,
     this.onTap,
+    this.maxLength,
+    this.highlighted = false,
+    this.inputFormatters,
+    this.onChanged,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeInOut,
       decoration: BoxDecoration(
         color: context.card,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: context.cardBorder),
+        border: Border.all(
+          color: highlighted ? context.accent : context.cardBorder,
+          width: highlighted ? 1.5 : 1.0,
+        ),
       ),
       child: Row(
         children: [
@@ -373,21 +424,34 @@ class AppTextField extends StatelessWidget {
             ),
           ] else
             const SizedBox(width: 16),
+
           Expanded(
             child: TextField(
               controller: controller,
               readOnly: readOnly,
               onTap: onTap,
+              onChanged: onChanged,
               keyboardType: keyboardType,
-              style: TextStyle(color: context.textPrimary, fontSize: 16),
+              maxLength: maxLength,
+              inputFormatters: inputFormatters,
+              style: TextStyle(
+                color: context.textPrimary,
+                fontSize: 16,
+              ),
               decoration: InputDecoration(
                 hintText: hint,
-                hintStyle: TextStyle(color: context.textSecondary),
+                hintStyle: TextStyle(
+                  color: context.textSecondary,
+                ),
                 border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(vertical: 18),
+                counterText: '',
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: 18,
+                ),
               ),
             ),
           ),
+
           const SizedBox(width: 16),
         ],
       ),

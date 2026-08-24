@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oneinsure/screens/family_member/family_members_screen.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/theme_controller.dart';
 import '../../widgets/common_widgets.dart';
@@ -108,7 +109,7 @@ class _ProfileFullScreenState extends State<ProfileFullScreen> {
                 width: double.infinity,
                 height: 50,
                 child: OutlinedButton.icon(
-                  onPressed: () {},
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const FamilyMembersScreen())),
                   style: OutlinedButton.styleFrom(
                     side: BorderSide(color: context.cardBorder),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),

@@ -97,19 +97,13 @@ class _QuickActionCardState extends State<QuickActionCard>
     return Container(
       height: 145,
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(
-        17,
-        17,
-        17,
-        15,
-      ),
+      padding: const EdgeInsets.fromLTRB(17, 17, 17, 15),
       decoration: BoxDecoration(
-        color: context.card,
+        color: context.isDark ? const Color(0xFF00243E) : context.card,
         borderRadius: BorderRadius.circular(17),
-        border: Border.all(
-          color: context.cardBorder,
-          width: 1,
-        ),
+        border: context.isDark
+            ? const Border(top: BorderSide(color: Color(0x12FFFFFF), width: 1))
+            : Border.all(color: context.cardBorder, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,11 +116,7 @@ class _QuickActionCardState extends State<QuickActionCard>
               color: widget.color.withOpacity(.12),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Icon(
-              widget.icon,
-              color: widget.color,
-              size: 27,
-            ),
+            child: Icon(widget.icon, color: widget.color, size: 27),
           ),
 
           const Spacer(),
@@ -156,12 +146,7 @@ class _QuickActionCardState extends State<QuickActionCard>
     return Container(
       height: 145,
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(
-        17,
-        17,
-        17,
-        14,
-      ),
+      padding: const EdgeInsets.fromLTRB(17, 17, 17, 14),
       decoration: BoxDecoration(
         color: widget.color,
         borderRadius: BorderRadius.circular(17),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme_controller.dart';
-import 'screens/welcome_screen.dart';
+import 'screens/auth/auth_flow.dart';
 
 void main() {
   runApp(const OneInsureApp());
@@ -23,7 +23,7 @@ class OneInsureApp extends StatelessWidget {
           themeMode: themeMode,
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,
-          home: const WelcomeScreen(),
+          home: const AuthFlow(),
         );
       },
     );

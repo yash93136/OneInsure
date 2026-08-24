@@ -1,24 +1,27 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:oneinsure/screens/file%20a%20claim/claims_hub_screen.dart';
 import 'package:oneinsure/screens/policy/add_policy_screen.dart';
 import 'package:oneinsure/screens/protection_score_flow/protection_score_flow.dart';
 import 'package:oneinsure/theme/app_theme.dart';
 import 'package:oneinsure/widgets/expert_card.dart';
 import 'package:oneinsure/widgets/quickaction_card.dart';
 import '../adviso_rlist_screen.dart';
-import '../policy/policy_detail_screen.dart';
 import '../video_detail/video_detail_screen.dart';
-
-// NOTE: uses the `google_fonts` package for Plus Jakarta Sans.
-// Add `google_fonts: ^6.2.1` (or latest) to pubspec.yaml dependencies.
 
 class HomeScreen extends StatefulWidget {
   final VoidCallback? onVaultTap;
   final VoidCallback? onSahayTap;
   final VoidCallback? onLearnTap;
-  const HomeScreen({super.key, this.onVaultTap, this.onSahayTap, this.onLearnTap});
+  const HomeScreen({
+    super.key,
+    this.onVaultTap,
+    this.onSahayTap,
+    this.onLearnTap,
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -145,132 +148,155 @@ class _HomeScreenState extends State<HomeScreen> {
   // ============================================================
   // WELCOME CARD
   // ============================================================
-
   Widget _welcomeCard() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 17),
       child: Container(
         height: 218,
-        padding: const EdgeInsets.fromLTRB(18, 17, 18, 15),
         decoration: BoxDecoration(
           color: context.card,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: context.cardBorder),
         ),
-        child: Stack(
-          children: [
-            Positioned(
-              right: -30,
-              top: -40,
-              child: Container(
-                width: 105,
-                height: 105,
-                decoration: BoxDecoration(
-                  color: context.accent.withOpacity(.10),
-                  shape: BoxShape.circle,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: Stack(
+            children: [
+              // =========================
+              // FULL SVG BACKGROUND
+              // =========================
+              // FULL SVG BACKGROUND
+              Positioned.fill(
+                child: SvgPicture.asset(
+                  context.isDark
+                      ? 'assets/svg_img/welcome_dark.svg'
+                      : 'assets/svg_img/welcome_light.svg',
+                  fit: BoxFit.cover,
                 ),
               ),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+
+              // =========================
+              // CONTENT
+              // =========================
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 17, 18, 15),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Good morning 👋',
-                            style: TextStyle(
-                              color: context.textSecondary,
-                              fontSize: 11,
-                            ),
-                          ),
-                          const SizedBox(height: 5),
-                          Text(
-                            'Arjun',
-                            style: TextStyle(
-                              color: context.textPrimary,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: context.accent.withOpacity(.25),
-                      ),
-                      child: const Icon(
-                        Icons.person,
-                        color: Colors.white,
-                        size: 28,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 13),
-                Row(
-                  children: [
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: widget.onVaultTap,
-                        child: _numberCard('4', 'Policies'),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: widget.onVaultTap,
-                        child: _numberCard('2', 'Need attention', orange: true),
-                      ),
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                GestureDetector(
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const AdvisorListScreen(),
-                    ),
-                  ),
-                  child: Container(
-                    height: 40,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: context.accent,
-                      borderRadius: BorderRadius.circular(11),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Row(
                       children: [
-                        const Icon(
-                          Icons.phone_outlined,
-                          color: Colors.white,
-                          size: 15,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Good morning 👋',
+                                style: TextStyle(
+                                  color: context.textSecondary,
+                                  fontSize: 11,
+                                ),
+                              ),
+
+                              const SizedBox(height: 5),
+
+                              Text(
+                                'Arjun',
+                                style: TextStyle(
+                                  color: context.textPrimary,
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                        const SizedBox(width: 5),
-                        const Text(
-                          'Talk to an advisor – free',
-                          style: TextStyle(
+
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: context.accent.withOpacity(.25),
+                          ),
+                          child: const Icon(
+                            Icons.person,
                             color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
+                            size: 28,
                           ),
                         ),
                       ],
                     ),
-                  ),
+
+                    const SizedBox(height: 13),
+
+                    Row(
+                      children: [
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: widget.onVaultTap,
+                            child: _numberCard('4', 'Policies'),
+                          ),
+                        ),
+
+                        const SizedBox(width: 10),
+
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: widget.onVaultTap,
+                            child: _numberCard(
+                              '2',
+                              'Need attention',
+                              orange: true,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const Spacer(),
+
+                    GestureDetector(
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AdvisorListScreen(),
+                        ),
+                      ),
+                      child: Container(
+                        height: 40,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: context.accent,
+                          borderRadius: BorderRadius.circular(11),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(
+                              Icons.phone_outlined,
+                              color: Colors.white,
+                              size: 15,
+                            ),
+
+                            const SizedBox(width: 5),
+
+                            const Text(
+                              'Talk to an advisor – free',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -317,8 +343,8 @@ class _HomeScreenState extends State<HomeScreen> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(17, 14, 17, 0),
       child: Container(
-        height: 154,
-        padding: const EdgeInsets.fromLTRB(17, 15, 17, 15),
+        height: 190,
+        padding: const EdgeInsets.fromLTRB(18, 15, 18, 14),
         decoration: BoxDecoration(
           color: context.card,
           borderRadius: BorderRadius.circular(18),
@@ -326,23 +352,22 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         child: Column(
           children: [
-            // TOP CONTENT
             Expanded(
               child: Row(
                 children: [
                   // SCORE
                   SizedBox(
-                    width: 65,
-                    height: 65,
+                    width: 82,
+                    height: 82,
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
                         SizedBox(
-                          width: 61,
-                          height: 61,
+                          width: 78,
+                          height: 78,
                           child: CircularProgressIndicator(
                             value: .72,
-                            strokeWidth: 5,
+                            strokeWidth: 7,
                             backgroundColor: context.cardBorder,
                             valueColor: AlwaysStoppedAnimation<Color>(
                               context.accent,
@@ -356,17 +381,17 @@ class _HomeScreenState extends State<HomeScreen> {
                               '72',
                               style: TextStyle(
                                 color: context.textPrimary,
-                                fontSize: 16,
+                                fontSize: 22,
                                 height: 1,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
-                            const SizedBox(height: 2),
+                            const SizedBox(height: 3),
                             Text(
                               '/ 100',
                               style: TextStyle(
                                 color: context.textSecondary,
-                                fontSize: 7,
+                                fontSize: 10,
                               ),
                             ),
                           ],
@@ -375,39 +400,42 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
 
-                  const SizedBox(width: 13),
+                  const SizedBox(width: 18),
 
                   // TEXT
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         Text(
                           'OI PROTECTION SCORE',
                           style: TextStyle(
                             color: context.textSecondary,
-                            fontSize: 9,
+                            fontSize: 10,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: .5,
+                            letterSpacing: .6,
                           ),
                         ),
-                        const SizedBox(height: 4),
+
+                        const SizedBox(height: 6),
+
                         Text(
                           'Good, but gaps exist',
                           style: TextStyle(
                             color: context.textPrimary,
-                            fontSize: 14,
+                            fontSize: 17,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        const SizedBox(height: 3),
+
+                        const SizedBox(height: 4),
+
                         Text(
                           "You're missing critical illness and\n"
                           "accident cover.",
                           style: TextStyle(
                             color: context.textSecondary,
-                            fontSize: 10,
+                            fontSize: 11,
                             height: 1.35,
                           ),
                         ),
@@ -420,7 +448,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             const SizedBox(height: 8),
 
-            // FULL WIDTH BUTTON
+            // BUTTON
             GestureDetector(
               onTap: () {
                 Navigator.push(
@@ -431,9 +459,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
               },
               child: Container(
-                height: 40,
+                height: 42,
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 13),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: context.accent, width: 1),
@@ -444,15 +472,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       "See what's missing",
                       style: TextStyle(
                         color: context.accent,
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    const Spacer(),
+                    SizedBox(width: 10),
                     Icon(
                       Icons.chevron_right_rounded,
                       color: context.accent,
-                      size: 19,
+                      size: 20,
                     ),
                   ],
                 ),
@@ -619,38 +647,46 @@ class _HomeScreenState extends State<HomeScreen> {
       onQuote: onQuote,
     );
   }
-  // ============================================================
-  // SAHAY
-  // ============================================================
+
 
   Widget _sahayCard() {
+    final isDark = context.isDark;
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(17, 14, 17, 0),
       child: Container(
-        padding: const EdgeInsets.fromLTRB(24, 18, 24, 20),
+        width: double.infinity,
+        constraints: const BoxConstraints(minHeight: 238),
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
         decoration: BoxDecoration(
-          color: context.isDark
-              ? const Color(0xFF00304A)
-              : const Color(0xFFE9E8FF),
-          borderRadius: BorderRadius.circular(22),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: isDark
+                ? const [Color(0xFF061B2A), Color(0xFF00304A)]
+                : const [Color(0xFFFFFFFF), Color(0xFF6C6FFF)],
+          ),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: context.isDark
-                ? const Color(0xFF007FB8)
-                : const Color(0xFFBDB9FF),
+            color: isDark ? const Color(0x40007FB8) : const Color(0x406C6FFF),
+            width: 1,
           ),
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
+            // ================= HEADER =================
             Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Container(
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: context.isDark
-                          ? const [Color(0xFF19A9F5), Color(0xFF836BFF)]
-                          : const [Color(0xFF7168FF), Color(0xFF9A8CFF)],
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFF19A9F5), Color(0xFF836BFF)],
                     ),
                     borderRadius: BorderRadius.circular(13),
                   ),
@@ -665,29 +701,33 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 Expanded(
                   child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         'Ask Sahay',
                         style: TextStyle(
-                          color: context.isDark
+                          color: isDark
                               ? const Color(0xFFF5F7FC)
                               : const Color(0xFF171A2E),
                           fontSize: 18,
-                          height: 1.05,
                           fontWeight: FontWeight.w800,
+                          height: 1.1,
                         ),
                       ),
-                      const SizedBox(height: 6),
+
+                      const SizedBox(height: 5),
+
                       Text(
                         'Your policy explainer, trained on your covers',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: context.isDark
+                          color: isDark
                               ? const Color(0xFF9BAFC0)
-                              : const Color(0xFF6E7180),
-                          fontSize: 11,
+                              : const Color(0xFF4F5368),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
                           height: 1.1,
                         ),
                       ),
@@ -699,19 +739,28 @@ class _HomeScreenState extends State<HomeScreen> {
 
             const SizedBox(height: 17),
 
+            // ================= QUESTION 1 =================
             _question(
               'Explain my health policy',
+              isDark: isDark,
               onTap: widget.onSahayTap ?? () {},
             ),
 
             const SizedBox(height: 8),
 
-            _question('Am I over-insured?', onTap: widget.onSahayTap ?? () {}),
+            // ================= QUESTION 2 =================
+            _question(
+              'Am I over-insured?',
+              isDark: isDark,
+              onTap: widget.onSahayTap ?? () {},
+            ),
 
             const SizedBox(height: 8),
 
+            // ================= QUESTION 3 =================
             _question(
               'How much term cover do I need?',
+              isDark: isDark,
               onTap: widget.onSahayTap ?? () {},
             ),
           ],
@@ -720,76 +769,67 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _question(String text, {required VoidCallback onTap}) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
-        child: Container(
-          height: 42,
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          decoration: BoxDecoration(
-            color: context.isDark
-                ? const Color(0xFF123E59)
-                : const Color(0xFFF0EFFF),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: context.isDark
-                  ? const Color(0xFF22506A)
-                  : const Color(0xFFE0DEFF),
-              width: 1,
-            ),
+  Widget _question(
+    String text, {
+    required bool isDark,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        height: 48,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0x14FFFFFF) : const Color(0x12FFFFFF),
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(
+            color: isDark ? const Color(0x1AFFFFFF) : const Color(0x24FFFFFF),
+            width: 1,
           ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  text,
-                  style: TextStyle(
-                    color: context.isDark
-                        ? const Color(0xFFF2F5F8)
-                        : const Color(0xFF171A2E),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  ),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: isDark
+                      ? const Color(0xFFF5F7FC)
+                      : const Color(0xFF171A2E),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  height: 1.1,
                 ),
               ),
+            ),
 
-              Icon(
-                Icons.chevron_right_rounded,
-                color: context.isDark
-                    ? const Color(0xFF61798A)
-                    : const Color(0xFF77738E),
-                size: 21,
-              ),
-            ],
-          ),
+            const SizedBox(width: 8),
+
+            Icon(
+              Icons.chevron_right,
+              size: 24,
+              color: isDark ? const Color(0xFF506779) : const Color(0xFF171A2E),
+            ),
+          ],
         ),
       ),
     );
   }
-  // ============================================================
-  // EXPERT
-  // ============================================================
 
   Widget _expertCard() {
     return ExpertCard(
       onMeeting: () {
         Navigator.push(
           context,
-          MaterialPageRoute(
-            builder: (_) => const AdvisorListScreen(),
-          ),
+          MaterialPageRoute(builder: (_) => const AdvisorListScreen()),
         );
       },
     );
   }
 
-  // ============================================================
-  // ATTENTION
-  // ============================================================
   Widget _attention() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(17, 17, 17, 0),
@@ -845,113 +885,102 @@ class _HomeScreenState extends State<HomeScreen> {
         MaterialPageRoute(builder: (_) => const AddPolicyScreen()),
       ),
       child: Container(
-      height: 70,
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      decoration: BoxDecoration(
-        color: context.isDark
-            ? const Color(0xFF00304A)
-            : const Color(0xFFFFFFFF),
-        borderRadius: BorderRadius.circular(17),
-        border: Border.all(
+        height: 70,
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: BoxDecoration(
           color: context.isDark
-              ? const Color(0xFF31505B)
-              : const Color(0xFFF0DDBD),
-          width: 1,
+              ? const Color(0xFF00243E)
+              : const Color(0xFFFFFFFF),
+          borderRadius: BorderRadius.circular(17),
+          border: Border.all(
+            color: context.isDark
+                ? const Color(0x33F59E0B)
+                : const Color(0xFFF0DDBD),
+            width: 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            // --------------------------------------------------
+            // ICON BOX
+            // --------------------------------------------------
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: context.isDark
+                    ? const Color(0xFF123E59)
+                    : const Color(0xFFF4F1E9),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              alignment: Alignment.center,
+              child: Text(emoji, style: const TextStyle(fontSize: 19)),
+            ),
+
+            const SizedBox(width: 14),
+
+            // --------------------------------------------------
+            // TITLE + WARNING
+            // --------------------------------------------------
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: context.textPrimary,
+                      fontSize: 12,
+                      height: 1.1,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+
+                  const SizedBox(height: 5),
+
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.warning_amber_rounded,
+                        color: Color(0xFFFFA000),
+                        size: 16,
+                      ),
+
+                      const SizedBox(width: 4),
+
+                      Text(
+                        warning,
+                        style: const TextStyle(
+                          color: Color(0xFFFFA000),
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            // --------------------------------------------------
+            // ARROW
+            // --------------------------------------------------
+            Icon(
+              Icons.chevron_right_rounded,
+              color: context.isDark
+                  ? const Color(0xFF526D7C)
+                  : const Color(0xFF9DA3AE),
+              size: 23,
+            ),
+          ],
         ),
       ),
-      child: Row(
-        children: [
-          // --------------------------------------------------
-          // ICON BOX
-          // --------------------------------------------------
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: context.isDark
-                  ? const Color(0xFF123E59)
-                  : const Color(0xFFF4F1E9),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            alignment: Alignment.center,
-            child: Text(emoji, style: const TextStyle(fontSize: 19)),
-          ),
-
-          const SizedBox(width: 14),
-
-          // --------------------------------------------------
-          // TITLE + WARNING
-          // --------------------------------------------------
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: context.textPrimary,
-                    fontSize: 12,
-                    height: 1.1,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-
-                const SizedBox(height: 5),
-
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.warning_amber_rounded,
-                      color: Color(0xFFFFA000),
-                      size: 16,
-                    ),
-
-                    const SizedBox(width: 4),
-
-                    Text(
-                      warning,
-                      style: const TextStyle(
-                        color: Color(0xFFFFA000),
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-
-          // --------------------------------------------------
-          // ARROW
-          // --------------------------------------------------
-          Icon(
-            Icons.chevron_right_rounded,
-            color: context.isDark
-                ? const Color(0xFF526D7C)
-                : const Color(0xFF9DA3AE),
-            size: 23,
-          ),
-        ],
-      ),
-    ),
     );
   }
-
-  // ============================================================
-  // QUICK ACTIONS
-  // ============================================================
-  //
-  // NOTE: In the reference screenshots, these cards are FLIP cards.
-  // Front face = plain icon + title only (theme card color / border).
-  // Back face  = the colored, detailed card with description + Go button.
-  // (Image 1 shows "File a Claim" already flipped to its back face while
-  // the other three are still on their front face — that's the flip
-  // interaction, not four different static designs.)
 
   Widget _quickActions() {
     return Padding(
@@ -981,12 +1010,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: const Color(0xFF6C63F0),
                   icon: Icons.add_circle_outline,
                   onGo: () {
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //     builder: (_) => const AddPolicyScreen(),
-                    //   ),
-                    // );
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const ClaimsHubScreen(),
+                      ),
+                    );
                   },
                 ),
               ),
@@ -1002,12 +1031,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: const Color(0xFF20C56A),
                   icon: Icons.description_outlined,
                   onGo: () {
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //     builder: (_) => const FileClaimScreen(),
-                    //   ),
-                    // );
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const ClaimsHubScreen(),
+                      ),
+                    );
                   },
                 ),
               ),
@@ -1027,12 +1056,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: const Color(0xFFFFA000),
                   icon: Icons.phone_outlined,
                   onGo: () {
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //     builder: (_) => const TalkToAdvisorScreen(),
-                    //   ),
-                    // );
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const ClaimsHubScreen(),
+                      ),
+                    );
                   },
                 ),
               ),
@@ -1048,12 +1077,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: const Color(0xFFE83E9C),
                   icon: Icons.show_chart_rounded,
                   onGo: () {
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //     builder: (_) => const GetQuoteScreen(),
-                    //   ),
-                    // );
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const ClaimsHubScreen(),
+                      ),
+                    );
                   },
                 ),
               ),
@@ -1084,67 +1113,80 @@ class _HomeScreenState extends State<HomeScreen> {
                     Text(
                       'EDUCATION',
                       style: TextStyle(
-                        color: context.textSecondary,
+                        color: context.isDark
+                            ? const Color(0xFF536779)
+                            : const Color(0xFF69748B),
                         fontSize: 9,
                         fontWeight: FontWeight.w700,
                         letterSpacing: .7,
                       ),
                     ),
+
                     const SizedBox(height: 3),
+
                     Text(
                       'Watch & Learn',
                       style: TextStyle(
-                        color: context.textPrimary,
+                        color: context.isDark
+                            ? const Color(0xFFF5F7FC)
+                            : const Color(0xFF11172D),
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
                   ],
                 ),
+
                 const Spacer(),
+
                 GestureDetector(
                   onTap: () => Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => const VideoDetailScreen()),
+                    MaterialPageRoute(
+                      builder: (_) => const VideoDetailScreen(),
+                    ),
                   ),
                   child: Container(
-                  height: 32,
-                  padding: const EdgeInsets.symmetric(horizontal: 9),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: context.accent.withOpacity(.4)),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.video_library_outlined,
-                        color: context.accent,
-                        size: 14,
-                      ),
-                      const SizedBox(width: 4),
-                      GestureDetector(
-                        onTap: widget.onLearnTap,
-                        child: Text(
-                        'All videos',
-                        style: TextStyle(
+                    height: 32,
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: context.accent, width: 1),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.menu_book_outlined,
                           color: context.accent,
-                          fontSize: 9,
-                          fontWeight: FontWeight.w700,
+                          size: 14,
                         ),
-                      ),
-                      ),
-                    ],
+
+                        const SizedBox(width: 5),
+
+                        Text(
+                          'All videos',
+                          style: TextStyle(
+                            color: context.accent,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
                 ),
               ],
             ),
           ),
+
           const SizedBox(height: 10),
+
           SizedBox(
             height: 171,
             child: ListView(
               scrollDirection: Axis.horizontal,
+              clipBehavior: Clip.none,
               children: [
                 _video(
                   'HEALTH',
@@ -1152,7 +1194,27 @@ class _HomeScreenState extends State<HomeScreen> {
                   '4:32',
                   Icons.medical_services_outlined,
                 ),
+
                 const SizedBox(width: 10),
+
+                _video(
+                  'TERM LIFE',
+                  'How Much Term Cover Do You Actually Need?',
+                  '5:10',
+                  Icons.phone_android_outlined,
+                ),
+                
+                const SizedBox(width: 10),
+
+                _video(
+                  'TERM LIFE',
+                  'How Much Term Cover Do You Actually Need?',
+                  '5:10',
+                  Icons.phone_android_outlined,
+                ),
+                
+                const SizedBox(width: 10),
+
                 _video(
                   'TERM LIFE',
                   'How Much Term Cover Do You Actually Need?',
@@ -1174,108 +1236,152 @@ class _HomeScreenState extends State<HomeScreen> {
         MaterialPageRoute(builder: (_) => const VideoDetailScreen()),
       ),
       child: Container(
-      width: 173,
-      decoration: BoxDecoration(
-        color: context.card,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: context.cardBorder),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 88,
-            width: double.infinity,
+        width: 173,
+        height: 171,
+        decoration: BoxDecoration(
+          color: context.isDark
+              ? const Color(0xFF00243E)
+              : const Color(0xFFF0F1FF),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
             color: context.isDark
-                ? const Color(0xFF34343B)
-                : const Color(0xFFD7D7DD),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Icon(
-                  icon,
-                  size: 50,
-                  color: context.textSecondary.withOpacity(.45),
-                ),
-                Container(
-                  width: 34,
-                  height: 34,
-                  decoration: const BoxDecoration(
-                    color: Colors.black54,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.play_arrow,
-                    color: Colors.white,
-                    size: 22,
-                  ),
-                ),
-                Positioned(
-                  right: 6,
-                  bottom: 5,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 4,
-                      vertical: 2,
-                    ),
-                    color: Colors.black54,
-                    child: Text(
-                      duration,
-                      style: const TextStyle(color: Colors.white, fontSize: 8),
+                ? const Color(0xFF164A68)
+                : const Color(0xFFD0D2E8),
+            width: 1,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // ================= IMAGE =================
+            SizedBox(
+              height: 88,
+              width: double.infinity,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  // Placeholder image area
+                  Container(
+                    width: double.infinity,
+                    height: double.infinity,
+                    color: context.isDark
+                        ? const Color(0xFF25333A)
+                        : const Color(0xFFD7D7DD),
+                    child: Icon(
+                      icon,
+                      size: 50,
+                      color: context.textSecondary.withOpacity(.35),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(9, 8, 9, 7),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  category,
-                  style: TextStyle(
-                    color: context.accent,
-                    fontSize: 8,
-                    fontWeight: FontWeight.w800,
+
+                  // PLAY
+                  Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(.22),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Colors.white.withOpacity(.25),
+                        width: 1,
+                      ),
+                    ),
+                    child: const Icon(
+                      Icons.play_arrow,
+                      color: Colors.white,
+                      size: 22,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: context.textPrimary,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                    height: 1.25,
+
+                  // DURATION
+                  Positioned(
+                    right: 6,
+                    bottom: 5,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 5,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(.75),
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: Text(
+                        duration,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 8,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+
+            // ================= CONTENT =================
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(9, 8, 9, 7),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      category,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: context.accent,
+                        fontSize: 8,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+
+                    const SizedBox(height: 4),
+
+                    Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: context.isDark
+                            ? const Color(0xFFF5F7FC)
+                            : const Color(0xFF11172D),
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                        height: 1.25,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
     );
   }
-
-  // ============================================================
-  // FAMILY
-  // ============================================================
+  
 
   Widget _family() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(17, 17, 17, 0),
       child: Container(
+        width: double.infinity,
         padding: const EdgeInsets.fromLTRB(17, 15, 17, 14),
         decoration: BoxDecoration(
-          color: context.card,
+          color: context.isDark
+              ? const Color(0xFF00243E)
+              : const Color(0xFFF0F1FF),
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: context.cardBorder),
+          border: Border.all(
+            color: context.isDark
+                ? const Color(0xFF164A68)
+                : const Color(0xFFD0D2E8),
+            width: 1,
+          ),
         ),
         child: Column(
           children: [
@@ -1287,37 +1393,52 @@ class _HomeScreenState extends State<HomeScreen> {
                     Text(
                       'COVERAGE',
                       style: TextStyle(
-                        color: context.textSecondary,
-                        fontSize: 9,
+                        color: context.isDark
+                            ? const Color(0xFF64778A)
+                            : const Color(0xFF69748B),
+                        fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: .7,
+                        letterSpacing: .8,
                       ),
                     ),
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 4),
                     Text(
                       'Your Family',
                       style: TextStyle(
-                        color: context.textPrimary,
-                        fontSize: 15,
+                        color: context.isDark
+                            ? const Color(0xFFF5F7FC)
+                            : const Color(0xFF11172D),
+                        fontSize: 17,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
                   ],
                 ),
+
                 const Spacer(),
+
                 Icon(
                   Icons.people_outline,
-                  color: context.textSecondary,
-                  size: 14,
+                  color: context.isDark
+                      ? const Color(0xFF91A4B5)
+                      : const Color(0xFF69748B),
+                  size: 18,
                 ),
-                const SizedBox(width: 3),
+                const SizedBox(width: 5),
                 Text(
                   '4 members',
-                  style: TextStyle(color: context.textSecondary, fontSize: 9),
+                  style: TextStyle(
+                    color: context.isDark
+                        ? const Color(0xFF91A4B5)
+                        : const Color(0xFF69748B),
+                    fontSize: 11,
+                  ),
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+
+            const SizedBox(height: 14),
+
             _member(
               'Arjun Sharma',
               'You · 4 policies',
@@ -1325,6 +1446,7 @@ class _HomeScreenState extends State<HomeScreen> {
               true,
               Icons.person,
             ),
+
             _member(
               'Priya Sharma',
               'Spouse · 34 yrs',
@@ -1332,6 +1454,7 @@ class _HomeScreenState extends State<HomeScreen> {
               true,
               Icons.person_2,
             ),
+
             _member(
               'Rohan Sharma',
               'Son · 8 yrs',
@@ -1339,6 +1462,7 @@ class _HomeScreenState extends State<HomeScreen> {
               true,
               Icons.child_care,
             ),
+
             _member(
               'Meena Sharma',
               'Mother · 62 yrs',
@@ -1364,37 +1488,63 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Row(
         children: [
           Container(
-            width: 35,
-            height: 35,
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(
-              color: context.bg.withOpacity(.3),
-              shape: BoxShape.circle,
+              color: context.isDark
+                  ? const Color(0xFF164A68)
+                  : const Color(0xFFE0E2EE),
+              borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, color: context.textSecondary, size: 20),
+            child: Icon(
+              icon,
+              color: context.isDark
+                  ? const Color(0xFF9BAFC0)
+                  : const Color(0xFF7B8498),
+              size: 22,
+            ),
           ),
+
           const SizedBox(width: 10),
+
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: context.textPrimary,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
+                    color: context.isDark
+                        ? const Color(0xFFF5F7FC)
+                        : const Color(0xFF11172D),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SizedBox(height: 2),
+
+                const SizedBox(height: 3),
+
                 Text(
                   relation,
-                  style: TextStyle(color: context.textSecondary, fontSize: 8),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: context.isDark
+                        ? const Color(0xFF91A4B5)
+                        : const Color(0xFF69748B),
+                    fontSize: 11,
+                  ),
                 ),
               ],
             ),
           ),
+
+          const SizedBox(width: 8),
+
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
             decoration: BoxDecoration(
               color: covered
                   ? const Color(0xFF00B86B).withOpacity(.12)
@@ -1405,9 +1555,9 @@ class _HomeScreenState extends State<HomeScreen> {
               status,
               style: TextStyle(
                 color: covered
-                    ? const Color(0xFF00B86B)
+                    ? const Color(0xFF00C96B)
                     : const Color(0xFFFF4D5D),
-                fontSize: 8,
+                fontSize: 10,
                 fontWeight: FontWeight.w700,
               ),
             ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common_widgets.dart';
+import '../quest/quest_anwer_screen.dart';
 
 class VideoItem {
   final String category;
@@ -134,7 +135,11 @@ class _LearnScreenState extends State<LearnScreen> {
             ]),
             const SizedBox(height: 16),
 
-            Container(
+            GestureDetector(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const QuestScreen()),
+              ),
+              child: Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: const Color(0xFF16321F),
@@ -200,6 +205,7 @@ class _LearnScreenState extends State<LearnScreen> {
                   const Icon(Icons.chevron_right_rounded, color: Colors.white54),
                 ],
               ),
+            ),
             ),
             const SizedBox(height: 22),
 
