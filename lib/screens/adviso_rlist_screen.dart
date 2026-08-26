@@ -4,7 +4,6 @@ import 'package:oneinsure/screens/ai_chat_screen.dart';
 import 'package:oneinsure/widgets/advisor_card.dart';
 import 'package:oneinsure/widgets/section_chip.dart';
 import '../theme/app_theme.dart';
-import '../theme/theme_controller.dart';
 
 class AdvisorListScreen extends StatefulWidget {
   const AdvisorListScreen({super.key});
@@ -30,14 +29,67 @@ class _AdvisorListScreenState extends State<AdvisorListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+    automaticallyImplyLeading: false,
+    backgroundColor: context.bg,
+    surfaceTintColor: Colors.transparent,
+
+    title: Row(
+      children: [
+        // Custom Back Button
+        GestureDetector(
+          onTap: () => Navigator.maybePop(context),
+          child: Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: context.card,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(
+                color: context.cardBorder,
+                width: 1.5,
+              ),
+            ),
+            child: Icon(
+              Icons.arrow_back_rounded,
+              color: context.textPrimary,
+              size: 20,
+            ),
+          ),
+        ),
+    
+        const SizedBox(width: 20),
+    
+        Expanded(
+          child: Text(
+            'Talk to an Advisor',
+            style: TextStyle(
+              color: context.textPrimary,
+              fontSize: 20,
+              fontWeight: FontWeight.w500,
+              height: 1.1,
+            ),
+          ),
+        ),
+      ],
+    ),
+    bottom: PreferredSize(
+      preferredSize: const Size.fromHeight(1),
+      child: Container(
+        height: 1,
+        color: context.cardBorder.withOpacity(0.35),
+      ),
+    ),
+  ),
       body: SafeArea(
         child: Column(
           children: [
-            _header(context),
+           
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
                 children: [
+                  const SizedBox(height: 16),
                   _freeCard(context),
                   const SizedBox(height: 16),
                   _hurryCard(context),
@@ -87,60 +139,9 @@ class _AdvisorListScreenState extends State<AdvisorListScreen> {
     );
   }
 
-  Widget _header(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-      child: Row(
-        children: [
-          _roundIconButton(
-            context,
-            icon: Icons.arrow_back_rounded,
-            onTap: () => Navigator.maybePop(context),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Text(
-              'Talk to an Advisor',
-              style: TextStyle(
-                color: context.textPrimary,
-                fontWeight: FontWeight.w800,
-                fontSize: 22,
-              ),
-            ),
-          ),
-          // Demo-only theme switcher (not part of the original design) so
-          // you can preview both the dark and light UI in one run.
-          _roundIconButton(
-            context,
-            icon: context.isDark
-                ? Icons.light_mode_rounded
-                : Icons.dark_mode_rounded,
-            onTap: ThemeController.toggle,
-          ),
-        ],
-      ),
-    );
-  }
+ 
 
-  Widget _roundIconButton(
-    BuildContext context, {
-    required IconData icon,
-    required VoidCallback onTap,
-  }) {
-    return SizedBox(
-      width: 44,
-      height: 44,
-      child: Material(
-        color: context.card,
-        borderRadius: BorderRadius.circular(14),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onTap: onTap,
-          child: Icon(icon, color: context.textPrimary, size: 20),
-        ),
-      ),
-    );
-  }
+ 
 
   Widget _sectionLabel(BuildContext context, String text) {
     return Text(
@@ -156,6 +157,7 @@ class _AdvisorListScreenState extends State<AdvisorListScreen> {
 
   Widget _freeCard(BuildContext context) {
     return Container(
+      
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: context.isDark ? const Color(0xFF1B2712) : context.card,

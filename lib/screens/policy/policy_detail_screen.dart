@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/theme_controller.dart';
 
@@ -66,7 +67,9 @@ class PolicyDetailScreen extends StatelessWidget {
             icon: context.isDark
                 ? Icons.light_mode_rounded
                 : Icons.dark_mode_rounded,
-            onTap: ThemeController.toggle,
+            onTap: () {
+    context.read<ThemeController>().toggle();
+  },
           ),
         ],
       ),

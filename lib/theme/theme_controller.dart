@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 
-/// App-wide theme controller.
-///
-/// Any screen can read/change the current [ThemeMode] through this
-/// single ValueNotifier — that's what lets the "Appearance" toggle on the
-/// Profile screen (or any other screen) actually switch dark/light mode
-/// for the WHOLE app, not just repaint its own local UI.
-class ThemeController {
-  ThemeController._();
+class ThemeController extends ChangeNotifier {
+  ThemeMode _mode = ThemeMode.system;
 
-  static final ValueNotifier<ThemeMode> mode = ValueNotifier(ThemeMode.dark);
+  ThemeMode get mode => _mode;
 
-  static void setMode(ThemeMode newMode) {
-    mode.value = newMode;
+  void setMode(ThemeMode newMode) {
+    if (_mode == newMode) return;
+
+    _mode = newMode;
+    notifyListeners();
   }
 
-  static void toggle() {
-    mode.value = mode.value == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+  void toggle() {
+    _mode = _mode == ThemeMode.dark
+        ? ThemeMode.light
+        : ThemeMode.dark;
+
+    notifyListeners();
   }
 }

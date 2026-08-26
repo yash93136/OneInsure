@@ -7,6 +7,7 @@ import 'package:oneinsure/screens/file%20a%20claim/claims_hub_screen.dart';
 import 'package:oneinsure/screens/policy/add_policy_screen.dart';
 import 'package:oneinsure/screens/protection_score_flow/protection_score_flow.dart';
 import 'package:oneinsure/theme/app_theme.dart';
+import 'package:oneinsure/widgets/custom_appbar.dart';
 import 'package:oneinsure/widgets/expert_card.dart';
 import 'package:oneinsure/widgets/quickaction_card.dart';
 import '../adviso_rlist_screen.dart';
@@ -34,6 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.bg,
+      appBar: CustomAppBar.brand(context: context),
       body: SafeArea(
         bottom: false,
         child: DefaultTextStyle.merge(
@@ -43,7 +45,6 @@ class _HomeScreenState extends State<HomeScreen> {
           child: CustomScrollView(
             physics: const BouncingScrollPhysics(),
             slivers: [
-              SliverToBoxAdapter(child: _header()),
               SliverToBoxAdapter(child: _welcomeCard()),
               SliverToBoxAdapter(child: _protectionCard()),
               SliverToBoxAdapter(child: _explore()),
@@ -61,96 +62,9 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ============================================================
-  // HEADER
-  // ============================================================
-
-  Widget _header() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(17, 12, 17, 12),
-      child: Row(
-        children: [
-          Container(
-            width: 29,
-            height: 29,
-            decoration: BoxDecoration(
-              color: context.accent,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: const Icon(
-              Icons.lightbulb_outline_rounded,
-              color: Colors.white,
-              size: 19,
-            ),
-          ),
-          const SizedBox(width: 8),
-          RichText(
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: 'One',
-                  style: TextStyle(
-                    color: context.textPrimary,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                TextSpan(
-                  text: 'Insure',
-                  style: TextStyle(
-                    color: context.accent,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const Spacer(),
-          GestureDetector(
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const AdvisorListScreen()),
-            ),
-            child: Container(
-              height: 31,
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              decoration: BoxDecoration(
-                color: context.card,
-                borderRadius: BorderRadius.circular(9),
-                border: Border.all(color: context.cardBorder),
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.phone_outlined,
-                    size: 14,
-                    color: context.textPrimary,
-                  ),
-                  const SizedBox(width: 5),
-                  Text(
-                    'Talk to advisor',
-                    style: TextStyle(
-                      color: context.textPrimary,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ============================================================
-  // WELCOME CARD
-  // ============================================================
   Widget _welcomeCard() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 17),
+      padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 14),
       child: Container(
         height: 218,
         decoration: BoxDecoration(
@@ -162,10 +76,6 @@ class _HomeScreenState extends State<HomeScreen> {
           borderRadius: BorderRadius.circular(20),
           child: Stack(
             children: [
-              // =========================
-              // FULL SVG BACKGROUND
-              // =========================
-              // FULL SVG BACKGROUND
               Positioned.fill(
                 child: SvgPicture.asset(
                   context.isDark
@@ -175,9 +85,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
 
-              // =========================
-              // CONTENT
-              // =========================
               Padding(
                 padding: const EdgeInsets.fromLTRB(18, 17, 18, 15),
                 child: Column(
@@ -340,15 +247,21 @@ class _HomeScreenState extends State<HomeScreen> {
   // PROTECTION SCORE
   // ============================================================
   Widget _protectionCard() {
+    final isDark = context.isDark;
     return Padding(
       padding: const EdgeInsets.fromLTRB(17, 14, 17, 0),
       child: Container(
         height: 190,
         padding: const EdgeInsets.fromLTRB(18, 15, 18, 14),
         decoration: BoxDecoration(
-          color: context.card,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: context.cardBorder),
+            color: isDark
+                ?  AppTheme.darkCard
+                : AppTheme.lightCard,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: isDark ? const Color(0x40007FB8) : const Color(0x406C6FFF),
+            width: 1,
+          ),
         ),
         child: Column(
           children: [
@@ -647,7 +560,6 @@ class _HomeScreenState extends State<HomeScreen> {
       onQuote: onQuote,
     );
   }
-
 
   Widget _sahayCard() {
     final isDark = context.isDark;
@@ -1203,7 +1115,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   '5:10',
                   Icons.phone_android_outlined,
                 ),
-                
+
                 const SizedBox(width: 10),
 
                 _video(
@@ -1212,7 +1124,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   '5:10',
                   Icons.phone_android_outlined,
                 ),
-                
+
                 const SizedBox(width: 10),
 
                 _video(
@@ -1363,7 +1275,6 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
-  
 
   Widget _family() {
     return Padding(

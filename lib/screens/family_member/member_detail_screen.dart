@@ -265,7 +265,7 @@ class MemberDetailScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                  ),
+                  ),  
                 ),
               ],
             ),
