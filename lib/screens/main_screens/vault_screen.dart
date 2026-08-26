@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oneinsure/screens/adviso_rlist_screen.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common_widgets.dart';
 import '../policy/add_policy_screen.dart';
@@ -94,7 +95,8 @@ class _VaultScreenState extends State<VaultScreen> {
 
   List<PolicyItem> get _filtered {
     return _policies.where((p) {
-      final catOk = _category == 'All' ||
+      final catOk =
+          _category == 'All' ||
           (_category == 'Health' && p.emoji == '🏥') ||
           (_category == 'Car' && p.emoji == '🚗') ||
           (_category == 'Two-Wheeler' && p.emoji == '🏍️') ||
@@ -117,143 +119,288 @@ class _VaultScreenState extends State<VaultScreen> {
         shape: const CircleBorder(),
         child: const Icon(Icons.add_rounded, color: Colors.white),
       ),
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-              child: Text('Vault',
-                  style: TextStyle(
-                      color: context.textPrimary,
-                      fontSize: 26,
-                      fontWeight: FontWeight.w800)),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: FilterChipsRow(
-                options: const ['All', 'Health', 'Car', 'Two-Wheeler', 'Life'],
-                emojiMap: const {
-                  'Health': '🏥',
-                  'Car': '🚗',
-                  'Two-Wheeler': '🏍️',
-                  'Life': '🛡️',
-                },
-                selected: _category,
-                onSelected: (v) => setState(() => _category = v),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: FilterChipsRow(
-                options: const ['Any Status', 'Active', 'Expiring Soon', 'Expired'],
-                selected: _status,
-                onSelected: (v) => setState(() => _status = v),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Expanded(
-              child: ListView.separated(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-                itemCount: _filtered.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 16),
-                itemBuilder: (_, i) => _policyCard(context, _filtered[i]),
-              ),
-            ),
-          ],
+
+      appBar: AppBar(
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+        automaticallyImplyLeading: false,
+        toolbarHeight: 72,
+        titleSpacing: 20,
+
+        title: Text(
+          'Your Vault',
+          style: TextStyle(
+            color: context.textPrimary,
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+          ),
         ),
+
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: ElevatedButton.icon(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AdvisorListScreen()),
+              ),
+              icon: Icon(
+                Icons.phone_outlined,
+                color: context.textPrimary,
+                size: 19,
+              ),
+              label: Text(
+                'Talk to advisor',
+                style: TextStyle(
+                  color: context.textPrimary,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: context.isDark
+                    ? const Color(0xFF141E35) // Dark
+                    : const Color(0xFFE9EEF5), // Light
+                elevation: 0,
+                minimumSize: Size.zero,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  side: BorderSide(color: Colors.white.withOpacity(0.12)),
+                ),
+              ),
+            ),
+          ),
+        ],
+
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Container(height: 1, color: Colors.white.withOpacity(0.10)),
+        ),
+      ),
+
+      body: Column(
+        children: [
+          const SizedBox(height: 16),
+
+          // Category Filter
+          Padding(
+            padding: const EdgeInsets.only(left: 2.0),
+            child: FilterChipsRow(
+              options: const ['All', 'Health', 'Car', 'Two-Wheeler', 'Life'],
+              emojiMap: const {
+                'Health': '🏥',
+                'Car': '🚗',
+                'Two-Wheeler': '🏍️',
+                'Life': '🛡️',
+              },
+              selected: _category,
+              onSelected: (v) {
+                setState(() => _category = v);
+              },
+            ),
+          ),
+
+          const SizedBox(height: 10),
+
+          // Status Filter
+          Padding(
+            padding: const EdgeInsets.only(left: 2.0),
+            child: FilterChipsRow(
+              options: const [
+                'Any Status',
+                'Active',
+                'Expiring Soon',
+                'Expired',
+              ],
+              selected: _status,
+              onSelected: (v) {
+                setState(() => _status = v);
+              },
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
+          Expanded(
+            child: ListView.separated(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+              itemCount: _filtered.length,
+              separatorBuilder: (_, __) => const SizedBox(height: 16),
+              itemBuilder: (_, i) => _policyCard(context, _filtered[i]),
+            ),
+          ),
+        ],
       ),
     );
   }
 
   Widget _policyCard(BuildContext context, PolicyItem p) {
-    return SectionCard(children: [
-      Row(
-        children: [
-          Container(
-            width: 46,
-            height: 46,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: context.bg,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Text(p.emoji, style: const TextStyle(fontSize: 22)),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(p.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                        color: context.textPrimary,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700)),
-                const SizedBox(height: 2),
-                Text(p.issuer,
-                    style: TextStyle(color: context.textSecondary, fontSize: 13)),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          StatusBadge(label: p.status, color: _statusColor(p.status)),
-        ],
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: context.isDark
+            ? const Color(0xFF00243E) // Dark
+            : const Color(0xFFF5F8FC), // Light
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: context.isDark
+              ? const Color(0xFF17435A)
+              : const Color(0xFFDCE3EC),
+        ),
       ),
-      const SizedBox(height: 16),
-      Row(
-        children: [
-          Expanded(child: _statBox(context, 'COVER', p.cover)),
-          const SizedBox(width: 12),
-          Expanded(child: _statBox(context, 'PREMIUM', p.premium)),
-        ],
-      ),
-      const SizedBox(height: 14),
-      Divider(color: context.cardBorder, height: 1),
-      const SizedBox(height: 12),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Column(
         children: [
           Row(
             children: [
-              Icon(Icons.calendar_today_rounded, size: 14, color: context.textSecondary),
-              const SizedBox(width: 6),
-              Text('Renews ${p.renewsOn}',
-                  style: TextStyle(color: context.textSecondary, fontSize: 12.5)),
+              Container(
+                width: 46,
+                height: 46,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: context.isDark
+                      ? const Color(0xFF141E35)
+                      : const Color(0xFFE9EEF5),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: context.isDark
+                        ? const Color(0xFF263552)
+                        : const Color(0xFFD5DDE8),
+                  ),
+                ),
+                child: Text(p.emoji, style: const TextStyle(fontSize: 22)),
+              ),
+
+              const SizedBox(width: 14),
+
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      p.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: context.textPrimary,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+
+                    const SizedBox(height: 2),
+
+                    Text(
+                      p.issuer,
+                      style: TextStyle(
+                        color: context.textSecondary,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(width: 8),
+
+              StatusBadge(label: p.status, color: _statusColor(p.status)),
             ],
           ),
-          Text('Added by ${p.addedBy}',
-              style: TextStyle(color: context.textSecondary, fontSize: 12.5)),
+
+          const SizedBox(height: 16),
+
+          Row(
+            children: [
+              Expanded(child: _statBox(context, 'COVER', p.cover)),
+              const SizedBox(width: 12),
+              Expanded(child: _statBox(context, 'PREMIUM', p.premium)),
+            ],
+          ),
+
+          const SizedBox(height: 14),
+
+          Divider(
+            color: context.isDark
+                ? const Color(0xFF17435A)
+                : const Color(0xFFDCE3EC),
+            height: 1,
+          ),
+
+          const SizedBox(height: 12),
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    Icons.calendar_today_rounded,
+                    size: 14,
+                    color: context.textSecondary,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    'Renews ${p.renewsOn}',
+                    style: TextStyle(
+                      color: context.textSecondary,
+                      fontSize: 12.5,
+                    ),
+                  ),
+                ],
+              ),
+
+              Text(
+                'Added by ${p.addedBy}',
+                style: TextStyle(color: context.textSecondary, fontSize: 12.5),
+              ),
+            ],
+          ),
         ],
       ),
-    ]);
+    );
   }
 
   Widget _statBox(BuildContext context, String label, String value) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: context.bg,
+        color: context.isDark
+            ? const Color(0xFF141E35)
+            : const Color(0xFFE9EEF5),
         borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: context.isDark
+              ? const Color(0xFF263552)
+              : const Color(0xFFD5DDE8),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label,
-              style: TextStyle(
-                  color: context.textSecondary,
-                  fontSize: 11,
-                  letterSpacing: 0.5,
-                  fontWeight: FontWeight.w600)),
+          Text(
+            label,
+            style: TextStyle(
+              color: context.textSecondary,
+              fontSize: 11,
+              letterSpacing: 0.5,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+
           const SizedBox(height: 4),
-          Text(value,
-              style: TextStyle(
-                  color: context.textPrimary,
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800)),
+
+          Text(
+            value,
+            style: TextStyle(
+              color: context.textPrimary,
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
         ],
       ),
     );
