@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
-import 'main_screens/home_tab_screen.dart';
+import 'main_screens/home_screen.dart';
 import 'main_screens/vault_screen.dart';
 import 'main_screens/sahay_screen.dart';
 import 'main_screens/learn_screen.dart';

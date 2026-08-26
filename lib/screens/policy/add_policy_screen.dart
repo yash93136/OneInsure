@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/theme_controller.dart';
 import '../../widgets/dashed_border_box.dart';
@@ -169,7 +170,9 @@ class _AddPolicyScreenState extends State<AddPolicyScreen> {
               borderRadius: BorderRadius.circular(14),
               child: InkWell(
                 borderRadius: BorderRadius.circular(14),
-                onTap: ThemeController.toggle,
+              onTap: () {
+    context.read<ThemeController>().toggle();
+  },
                 child: Icon(
                   context.isDark
                       ? Icons.light_mode_rounded

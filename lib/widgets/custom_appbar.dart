@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:oneinsure/screens/adviso_rlist_screen.dart';
 import 'package:oneinsure/theme/app_theme.dart';
 
-
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget title;
   final double toolbarHeight;
@@ -129,9 +128,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(
-        toolbarHeight + (showBottomDivider ? 1 : 0),
-      );
+  Size get preferredSize =>
+      Size.fromHeight(toolbarHeight + (showBottomDivider ? 1 : 0));
 }
 
 class _AdvisorButton extends StatelessWidget {
@@ -144,11 +142,7 @@ class _AdvisorButton extends StatelessWidget {
         context,
         MaterialPageRoute(builder: (_) => const AdvisorListScreen()),
       ),
-      icon: Icon(
-        Icons.phone_outlined,
-        color: context.textPrimary,
-        size: 19,
-      ),
+      icon: Icon(Icons.phone_outlined, color: context.textPrimary, size: 19),
       label: Text(
         'Talk to advisor',
         style: TextStyle(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:oneinsure/screens/auth/almost_there_screen.dart';
-import 'package:oneinsure/screens/main_screens/home_tab_screen.dart';
+import 'package:oneinsure/screens/main_screens/home_screen.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common_widgets.dart';
 

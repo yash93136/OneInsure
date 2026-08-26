@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:oneinsure/screens/family_member/family_members_screen.dart';
+import 'package:provider/provider.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/theme_controller.dart';
 import '../../widgets/common_widgets.dart';
@@ -296,45 +297,58 @@ class _ProfileFullScreenState extends State<ProfileFullScreen> {
                   ],
                 ),
                 const SizedBox(height: 14),
-                ValueListenableBuilder<ThemeMode>(
-                  valueListenable: ThemeController.mode,
-                  builder: (context, currentMode, _) {
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Appearance',
-                          style: TextStyle(
-                            color: context.textPrimary,
-                            fontSize: 15,
-                          ),
-                        ),
-                        Row(
-                          children: [
-                            _iconSegment(
-                              context,
-                              Icons.smartphone_rounded,
-                              currentMode == ThemeMode.system,
-                              () => ThemeController.setMode(ThemeMode.system),
-                            ),
-                            _iconSegment(
-                              context,
-                              Icons.light_mode_rounded,
-                              currentMode == ThemeMode.light,
-                              () => ThemeController.setMode(ThemeMode.light),
-                            ),
-                            _iconSegment(
-                              context,
-                              Icons.dark_mode_rounded,
-                              currentMode == ThemeMode.dark,
-                              () => ThemeController.setMode(ThemeMode.dark),
-                            ),
-                          ],
-                        ),
-                      ],
-                    );
-                  },
-                ),
+              Consumer<ThemeController>(
+  builder: (context, themeController, _) {
+    final currentMode = themeController.mode;
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          'Appearance',
+          style: TextStyle(
+            color: context.textPrimary,
+            fontSize: 15,
+          ),
+        ),
+        Row(
+          children: [
+            _iconSegment(
+              context,
+              Icons.smartphone_rounded,
+              currentMode == ThemeMode.system,
+              () {
+                context
+                    .read<ThemeController>()
+                    .setMode(ThemeMode.system);
+              },
+            ),
+            _iconSegment(
+              context,
+              Icons.light_mode_rounded,
+              currentMode == ThemeMode.light,
+              () {
+                context
+                    .read<ThemeController>()
+                    .setMode(ThemeMode.light);
+              },
+            ),
+            _iconSegment(
+              context,
+              Icons.dark_mode_rounded,
+              currentMode == ThemeMode.dark,
+              () {
+                context
+                    .read<ThemeController>()
+                    .setMode(ThemeMode.dark);
+              },
+            ),
+          ],
+        ),
+      ],
+    );
+  },
+),
                 const SizedBox(height: 4),
                 ToggleRow(
                   label: 'Biometric login',

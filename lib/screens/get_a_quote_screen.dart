@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../data/mock_categories.dart';
 import '../theme/app_theme.dart';
 import '../theme/theme_controller.dart';
@@ -24,7 +25,8 @@ class GetAQuoteScreen extends StatelessWidget {
                     children: [
                       const SizedBox(height: 8),
                       const Center(
-                          child: Text('💡', style: TextStyle(fontSize: 44))),
+                        child: Text('💡', style: TextStyle(fontSize: 44)),
+                      ),
                       const SizedBox(height: 16),
                       Text(
                         'What are you looking for?',
@@ -40,8 +42,10 @@ class GetAQuoteScreen extends StatelessWidget {
                         'Our advisors compare 40+ insurers to find your '
                         'best match.',
                         textAlign: TextAlign.center,
-                        style:
-                            TextStyle(color: context.textSecondary, height: 1.4),
+                        style: TextStyle(
+                          color: context.textSecondary,
+                          height: 1.4,
+                        ),
                       ),
                       const SizedBox(height: 20),
                       _infoBanner(context),
@@ -78,8 +82,9 @@ class GetAQuoteScreen extends StatelessWidget {
     final rows = <Widget>[];
     for (var i = 0; i < mockCategories.length; i += 2) {
       final left = mockCategories[i];
-      final right =
-          i + 1 < mockCategories.length ? mockCategories[i + 1] : null;
+      final right = i + 1 < mockCategories.length
+          ? mockCategories[i + 1]
+          : null;
       rows.add(
         Padding(
           padding: const EdgeInsets.only(bottom: 16),
@@ -137,7 +142,9 @@ class GetAQuoteScreen extends StatelessWidget {
             icon: context.isDark
                 ? Icons.light_mode_rounded
                 : Icons.dark_mode_rounded,
-            onTap: ThemeController.toggle,
+            onTap: () {
+              context.read<ThemeController>().toggle();
+            },
           ),
         ],
       ),
@@ -233,7 +240,8 @@ class GetAQuoteScreen extends StatelessWidget {
                     ),
                   ),
                   TextSpan(
-                    text: 'to see real cost estimates, avg claims & '
+                    text:
+                        'to see real cost estimates, avg claims & '
                         'settlement ratios.',
                   ),
                 ],
@@ -263,8 +271,10 @@ class GetAQuoteScreen extends StatelessWidget {
               color: const Color(0xFFF5A623).withOpacity(0.16),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: const Icon(Icons.trending_up_rounded,
-                color: Color(0xFFF5A623)),
+            child: const Icon(
+              Icons.trending_up_rounded,
+              color: Color(0xFFF5A623),
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -306,8 +316,11 @@ class GetAQuoteScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 4),
-                Icon(Icons.arrow_forward_rounded,
-                    size: 14, color: context.accent),
+                Icon(
+                  Icons.arrow_forward_rounded,
+                  size: 14,
+                  color: context.accent,
+                ),
               ],
             ),
           ),
