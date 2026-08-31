@@ -7,6 +7,7 @@ import 'package:oneinsure/screens/file%20a%20claim/claims_hub_screen.dart';
 import 'package:oneinsure/screens/policy/add_policy_screen.dart';
 import 'package:oneinsure/screens/protection_score_flow/protection_score_flow.dart';
 import 'package:oneinsure/theme/app_theme.dart';
+import 'package:oneinsure/widgets/appcolor.dart';
 import 'package:oneinsure/widgets/custom_appbar.dart';
 import 'package:oneinsure/widgets/expert_card.dart';
 import 'package:oneinsure/widgets/quickaction_card.dart';
@@ -38,192 +39,189 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: CustomAppBar.brand(context: context),
       body: SafeArea(
         bottom: false,
-        child: DefaultTextStyle.merge(
-          style: TextStyle(
-            fontFamily: GoogleFonts.plusJakartaSans().fontFamily,
-          ),
-          child: CustomScrollView(
-            physics: const BouncingScrollPhysics(),
-            slivers: [
-              SliverToBoxAdapter(child: _welcomeCard()),
-              SliverToBoxAdapter(child: _protectionCard()),
-              SliverToBoxAdapter(child: _explore()),
-              SliverToBoxAdapter(child: _sahayCard()),
-              SliverToBoxAdapter(child: _expertCard()),
-              SliverToBoxAdapter(child: _attention()),
-              SliverToBoxAdapter(child: _quickActions()),
-              SliverToBoxAdapter(child: _education()),
-              SliverToBoxAdapter(child: _family()),
-              const SliverToBoxAdapter(child: SizedBox(height: 18)),
-            ],
-          ),
+        child: CustomScrollView(
+          physics: const BouncingScrollPhysics(),
+          slivers: [
+            SliverToBoxAdapter(child: _welcomeCard()),
+            SliverToBoxAdapter(child: _protectionCard()),
+            SliverToBoxAdapter(child: _explore()),
+            SliverToBoxAdapter(child: _sahayCard()),
+            SliverToBoxAdapter(child: _expertCard()),
+            SliverToBoxAdapter(child: _attention()),
+            SliverToBoxAdapter(child: _quickActions()),
+            SliverToBoxAdapter(child: _education()),
+            SliverToBoxAdapter(child: _family()),
+            const SliverToBoxAdapter(child: SizedBox(height: 18)),
+          ],
         ),
       ),
     );
   }
 
   Widget _welcomeCard() {
+    final isDark = context.isDark;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 14),
-      child: Container(
-        height: 218,
-        decoration: BoxDecoration(
-          color: context.card,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: context.cardBorder),
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(20),
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: SvgPicture.asset(
-                  context.isDark
-                      ? 'assets/svg_img/welcome_dark.svg'
-                      : 'assets/svg_img/welcome_light.svg',
-                  fit: BoxFit.cover,
-                ),
-              ),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: SvgPicture.asset(
+              context.isDark
+                  ? 'assets/svg_img/welcome_dark.svg'
+                  : 'assets/svg_img/welcome_light.svg',
+              fit: BoxFit.fill,
+            ),
+          ),
 
-              Padding(
-                padding: const EdgeInsets.fromLTRB(18, 17, 18, 15),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 17, 18, 15),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Good morning 👋',
-                                style: TextStyle(
-                                  color: context.textSecondary,
-                                  fontSize: 11,
-                                ),
-                              ),
-
-                              const SizedBox(height: 5),
-
-                              Text(
-                                'Arjun',
-                                style: TextStyle(
-                                  color: context.textPrimary,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        Container(
-                          width: 48,
-                          height: 48,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: context.accent.withOpacity(.25),
-                          ),
-                          child: const Icon(
-                            Icons.person,
-                            color: Colors.white,
-                            size: 28,
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 13),
-
-                    Row(
-                      children: [
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: widget.onVaultTap,
-                            child: _numberCard('4', 'Policies'),
-                          ),
-                        ),
-
-                        const SizedBox(width: 10),
-
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: widget.onVaultTap,
-                            child: _numberCard(
-                              '2',
-                              'Need attention',
-                              orange: true,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Good morning 👋',
+                            style: GoogleFonts.plusJakartaSans(
+                              color: const Color(0xFF94A3B8),
+                              fontSize: 13,
                             ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 5),
+                          Text(
+                            'Arjun',
+                            style: GoogleFonts.plusJakartaSans(
+                              color: context.isDark
+                                  ? AppColors.white
+                                  : AppColors.black,
+                              fontSize: 22,
+                              fontWeight: FontWeight.w800,
+                              height: 33 / 22,
+                              letterSpacing: 0,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-
-                    const Spacer(),
-
-                    GestureDetector(
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AdvisorListScreen(),
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: context.isDark
+                              ? AppColors.blue.withValues(alpha: 0.3)
+                              : AppColors.lightPurple,
+                          width: 2,
                         ),
                       ),
-                      child: Container(
-                        height: 40,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          color: context.accent,
-                          borderRadius: BorderRadius.circular(11),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(
-                              Icons.phone_outlined,
-                              color: Colors.white,
-                              size: 15,
-                            ),
-
-                            const SizedBox(width: 5),
-
-                            const Text(
-                              'Talk to an advisor – free',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.asset(
+                          'assets/image/man.png',
+                          width: 44,
+                          height: 44,
+                          fit: BoxFit.cover,
                         ),
                       ),
                     ),
                   ],
                 ),
-              ),
-            ],
+
+                const SizedBox(height: 13),
+
+                Row(
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: widget.onVaultTap,
+                        child: _numberCard('4', 'Policies'),
+                      ),
+                    ),
+                    const SizedBox(width: 15),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: widget.onVaultTap,
+                        child: _numberCard('2', 'Need attention', orange: true),
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 20),
+
+                GestureDetector(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const AdvisorListScreen(),
+                    ),
+                  ),
+                  child: Container(
+                    height: 50,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 12,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isDark ? AppColors.orange : AppColors.lightblue,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.phone_outlined,
+                          color: Colors.white,
+                          size: 15,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          'Talk to an advisor — free',
+                          style: GoogleFonts.plusJakartaSans(
+                            color: Colors.white,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
 
   Widget _numberCard(String number, String label, {bool orange = false}) {
     return Container(
-      height: 68,
+      height: 79,
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: context.bg.withOpacity(.22),
-        borderRadius: BorderRadius.circular(11),
-        border: Border.all(color: context.cardBorder),
+        color: orange
+            ? AppColors.orangeTransparent10
+            : AppColors.purpleTransparent6,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: orange ? const Color(0x1AF59E0B) : const Color(0x0FFFFFFF),
+          width: 1,
+        ),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             number,
-            style: TextStyle(
-              color: orange ? context.accent : context.textPrimary,
+            style: GoogleFonts.plusJakartaSans(
+              color: orange ? AppColors.orange : context.onAccent,
               fontSize: 22,
               fontWeight: FontWeight.w800,
             ),
@@ -231,7 +229,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 1),
           Text(
             label,
-            style: TextStyle(
+            style: GoogleFonts.plusJakartaSans(
               color: orange
                   ? context.accent.withOpacity(.8)
                   : context.textSecondary,
@@ -251,15 +249,16 @@ class _HomeScreenState extends State<HomeScreen> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(17, 14, 17, 0),
       child: Container(
-        height: 190,
-        padding: const EdgeInsets.fromLTRB(18, 15, 18, 14),
+        width: 353,
+        height: 178.5,
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-            color: isDark
-                ?  AppTheme.darkCard
-                : AppTheme.lightCard,
+          color: isDark ? AppColors.darkNavy : const Color(0xFFFFFFFF),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isDark ? const Color(0x40007FB8) : const Color(0x406C6FFF),
+            color: isDark
+                ? AppColors.white.withValues(alpha: 0.07)
+                : const Color(0x406C6FFF), // light mode purple-ish tint
             width: 1,
           ),
         ),
@@ -268,19 +267,18 @@ class _HomeScreenState extends State<HomeScreen> {
             Expanded(
               child: Row(
                 children: [
-                  // SCORE
                   SizedBox(
-                    width: 82,
-                    height: 82,
+                    width: 72,
+                    height: 72,
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
                         SizedBox(
-                          width: 78,
-                          height: 78,
+                          width: 68,
+                          height: 68,
                           child: CircularProgressIndicator(
                             value: .72,
-                            strokeWidth: 7,
+                            strokeWidth: 6,
                             backgroundColor: context.cardBorder,
                             valueColor: AlwaysStoppedAnimation<Color>(
                               context.accent,
@@ -292,9 +290,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           children: [
                             Text(
                               '72',
-                              style: TextStyle(
+                              style: GoogleFonts.plusJakartaSans(
                                 color: context.textPrimary,
-                                fontSize: 22,
+                                fontSize: 20,
                                 height: 1,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -302,9 +300,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             const SizedBox(height: 3),
                             Text(
                               '/ 100',
-                              style: TextStyle(
+                              style: GoogleFonts.plusJakartaSans(
                                 color: context.textSecondary,
-                                fontSize: 10,
+                                fontSize: 9,
                               ),
                             ),
                           ],
@@ -315,41 +313,36 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   const SizedBox(width: 18),
 
-                  // TEXT
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           'OI PROTECTION SCORE',
-                          style: TextStyle(
-                            color: context.textSecondary,
-                            fontSize: 10,
+                          style: GoogleFonts.plusJakartaSans(
+                            color: const Color(0xFF475569),
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: .6,
+                            letterSpacing: 0.88,
                           ),
                         ),
-
                         const SizedBox(height: 6),
-
                         Text(
                           'Good, but gaps exist',
-                          style: TextStyle(
+                          style: GoogleFonts.plusJakartaSans(
                             color: context.textPrimary,
                             fontSize: 17,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
-
                         const SizedBox(height: 4),
-
                         Text(
                           "You're missing critical illness and\n"
                           "accident cover.",
-                          style: TextStyle(
+                          style: GoogleFonts.inter(
                             color: context.textSecondary,
-                            fontSize: 11,
-                            height: 1.35,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w400,
                           ),
                         ),
                       ],
@@ -361,7 +354,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
             const SizedBox(height: 8),
 
-            // BUTTON
             GestureDetector(
               onTap: () {
                 Navigator.push(
@@ -372,28 +364,37 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
               },
               child: Container(
-                height: 42,
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 13),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 17,
+                  vertical: 9,
+                ),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: context.accent, width: 1),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: context.isDark
+                        ? AppColors.skyblue
+                        : AppColors.grayLight, // #6C6FFF4D
+                    width: 1,
+                  ),
                 ),
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     Text(
                       "See what's missing",
-                      style: TextStyle(
-                        color: context.accent,
+                      style: GoogleFonts.plusJakartaSans(
+                        color: context.isDark
+                            ? AppColors.orange
+                            : AppColors.purple,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    SizedBox(width: 10),
+                    const SizedBox(width: 6),
                     Icon(
                       Icons.chevron_right_rounded,
                       color: context.accent,
-                      size: 20,
+                      size: 18,
                     ),
                   ],
                 ),
@@ -409,6 +410,7 @@ class _HomeScreenState extends State<HomeScreen> {
   // ============================================================
 
   Widget _explore() {
+    final isDark = context.isDark;
     return Padding(
       padding: const EdgeInsets.fromLTRB(17, 20, 0, 5),
       child: Column(
@@ -424,9 +426,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       'EXPLORE',
-                      style: TextStyle(
-                        color: context.textSecondary,
-                        fontSize: 9,
+                      style: GoogleFonts.plusJakartaSans(
+                        color: isDark
+                            ? AppColors.slateGray
+                            : const Color(0x406C6FFF),
+                        fontSize: 11,
                         fontWeight: FontWeight.w700,
                         letterSpacing: .8,
                       ),
@@ -434,9 +438,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     const SizedBox(height: 4),
                     Text(
                       'Plans Worth a Look',
-                      style: TextStyle(
+                      style: GoogleFonts.plusJakartaSans(
                         color: context.textPrimary,
-                        fontSize: 15,
+                        fontSize: 18,
                         height: 1.1,
                         fontWeight: FontWeight.w800,
                       ),
@@ -450,7 +454,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   height: 37,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   decoration: BoxDecoration(
-                    border: Border.all(color: context.accent, width: 1),
+                    border: Border.all(
+                      color: isDark
+                          ? AppColors.darkNavy.withValues(alpha: 45)
+                          : const Color(0x406C6FFF),
+                      width: 1,
+                    ),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Row(
@@ -458,16 +467,20 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Text(
                         'Get a quote',
-                        style: TextStyle(
-                          color: context.accent,
-                          fontSize: 10,
+                        style: GoogleFonts.plusJakartaSans(
+                          color: isDark
+                              ? AppColors.orange
+                              : const Color(0x406C6FFF),
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                       const SizedBox(width: 6),
                       Icon(
                         Icons.arrow_forward_rounded,
-                        color: context.accent,
+                        color: isDark
+                            ? AppColors.orange
+                            : const Color(0x406C6FFF),
                         size: 16,
                       ),
                     ],
@@ -532,9 +545,9 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Center(
               child: Text(
                 'Tap a card to see details & pricing ↑',
-                style: TextStyle(
-                  color: context.textSecondary,
-                  fontSize: 9,
+                style: GoogleFonts.plusJakartaSans(
+                  color: isDark ? AppColors.slateGray : AppColors.whiteOffTone,
+                  fontSize: 11,
                   fontStyle: FontStyle.italic,
                 ),
               ),
@@ -575,12 +588,15 @@ class _HomeScreenState extends State<HomeScreen> {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: isDark
-                ? const [Color(0xFF061B2A), Color(0xFF00304A)]
-                : const [Color(0xFFFFFFFF), Color(0xFF6C6FFF)],
+                ? [
+                    AppColors.darkNavy.withValues(alpha: 0.095),
+                    AppColors.darkNavy,
+                  ]
+                : [Color(0xFFFFFFFF), Color(0xFF6C6FFF)],
           ),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isDark ? const Color(0x40007FB8) : const Color(0x406C6FFF),
+            color: isDark ? AppColors.cyanBlue40 : const Color(0x406C6FFF),
             width: 1,
           ),
         ),
@@ -618,11 +634,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Text(
                         'Ask Sahay',
-                        style: TextStyle(
+                        style: GoogleFonts.plusJakartaSans(
                           color: isDark
                               ? const Color(0xFFF5F7FC)
                               : const Color(0xFF171A2E),
-                          fontSize: 18,
+                          fontSize: 15,
                           fontWeight: FontWeight.w800,
                           height: 1.1,
                         ),
@@ -634,7 +650,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         'Your policy explainer, trained on your covers',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
+                        style: GoogleFonts.plusJakartaSans(
                           color: isDark
                               ? const Color(0xFF9BAFC0)
                               : const Color(0xFF4F5368),
@@ -690,13 +706,17 @@ class _HomeScreenState extends State<HomeScreen> {
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        height: 48,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        height: 49,
+        padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
         decoration: BoxDecoration(
-          color: isDark ? const Color(0x14FFFFFF) : const Color(0x12FFFFFF),
+          color: isDark
+              ? AppColors.white.withValues(alpha: 0.06)
+              : const Color(0x12FFFFFF),
           borderRadius: BorderRadius.circular(15),
           border: Border.all(
-            color: isDark ? const Color(0x1AFFFFFF) : const Color(0x24FFFFFF),
+            color: isDark
+                ? AppColors.white.withValues(alpha: 0.06)
+                : const Color(0x24FFFFFF),
             width: 1,
           ),
         ),
@@ -707,11 +727,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 text,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
+                style: GoogleFonts.inter(
                   color: isDark
-                      ? const Color(0xFFF5F7FC)
+                      ? AppColors.whiteOffTone
                       : const Color(0xFF171A2E),
-                  fontSize: 16,
+                  fontSize: 13,
                   fontWeight: FontWeight.w500,
                   height: 1.1,
                 ),
@@ -723,7 +743,9 @@ class _HomeScreenState extends State<HomeScreen> {
             Icon(
               Icons.chevron_right,
               size: 24,
-              color: isDark ? const Color(0xFF506779) : const Color(0xFF171A2E),
+              color: isDark
+                  ? AppColors.white.withValues(alpha: 0.10)
+                  : const Color(0x24FFFFFF),
             ),
           ],
         ),
@@ -743,6 +765,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _attention() {
+    final isDark = context.isDark;
     return Padding(
       padding: const EdgeInsets.fromLTRB(17, 17, 17, 0),
       child: Column(
@@ -750,9 +773,11 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Text(
             'ACTION NEEDED',
-            style: TextStyle(
-              color: context.textSecondary,
-              fontSize: 9,
+            style: GoogleFonts.plusJakartaSans(
+              color: isDark
+                  ? AppColors.slateGray
+                  : AppColors.grayLight.withValues(alpha: 0.33),
+              fontSize: 11,
               fontWeight: FontWeight.w700,
               letterSpacing: .8,
             ),
@@ -762,9 +787,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
           Text(
             'Needs Your Attention',
-            style: TextStyle(
-              color: context.textPrimary,
-              fontSize: 16,
+            style: GoogleFonts.plusJakartaSans(
+              color: isDark
+                  ? AppColors.whiteOffTone
+                  : AppColors.grayLight.withValues(alpha: 0.33),
+              fontSize: 18,
               height: 1.1,
               fontWeight: FontWeight.w800,
             ),
@@ -797,26 +824,22 @@ class _HomeScreenState extends State<HomeScreen> {
         MaterialPageRoute(builder: (_) => const AddPolicyScreen()),
       ),
       child: Container(
-        height: 70,
+        height: 71,
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: context.isDark
-              ? const Color(0xFF00243E)
-              : const Color(0xFFFFFFFF),
+          color: context.isDark ? AppColors.darkNavy : const Color(0xFFFFFFFF),
           borderRadius: BorderRadius.circular(17),
           border: Border.all(
             color: context.isDark
-                ? const Color(0x33F59E0B)
+                ? AppColors.amberOrange20
                 : const Color(0xFFF0DDBD),
             width: 1,
           ),
         ),
         child: Row(
           children: [
-            // --------------------------------------------------
             // ICON BOX
-            // --------------------------------------------------
             Container(
               width: 40,
               height: 40,
@@ -832,9 +855,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             const SizedBox(width: 14),
 
-            // --------------------------------------------------
             // TITLE + WARNING
-            // --------------------------------------------------
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -844,9 +865,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: context.textPrimary,
-                      fontSize: 12,
+                    style: GoogleFonts.plusJakartaSans(
+                      color: context.isDark
+                          ? AppColors.whiteOffTone
+                          : const Color(0xFFF4F1E9),
+                      fontSize: 14,
                       height: 1.1,
                       fontWeight: FontWeight.w600,
                     ),
@@ -856,19 +879,23 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.warning_amber_rounded,
-                        color: Color(0xFFFFA000),
-                        size: 16,
+                        color: context.isDark
+                            ? AppColors.orangeDark
+                            : const Color(0xFFF4F1E9),
+                        size: 12,
                       ),
 
                       const SizedBox(width: 4),
 
                       Text(
                         warning,
-                        style: const TextStyle(
-                          color: Color(0xFFFFA000),
-                          fontSize: 10.5,
+                        style: GoogleFonts.inter(
+                          color: context.isDark
+                              ? AppColors.orangeDark
+                              : const Color(0xFFF4F1E9),
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -878,9 +905,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
 
-            // --------------------------------------------------
             // ARROW
-            // --------------------------------------------------
             Icon(
               Icons.chevron_right_rounded,
               color: context.isDark
@@ -902,10 +927,12 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Text(
             'Quick Actions',
-            style: TextStyle(
-              color: context.textPrimary,
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
+            style: GoogleFonts.plusJakartaSans(
+              color: context.isDark
+                  ? AppColors.whiteOffTone
+                  : const Color(0xFF9DA3AE),
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
             ),
           ),
 
@@ -916,11 +943,14 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: QuickActionCard(
                   title: 'Add a Policy',
+                  textcolor: AppColors.lightblue,
                   description:
                       'Scan, import via eIA or type in any existing policy to your vault.',
                   button: 'Go →',
-                  color: const Color(0xFF6C63F0),
-                  icon: Icons.add_circle_outline,
+                  bottonColor: AppColors.lightblue,
+                  color: AppColors.indigoblue.withValues(alpha: 0.10),
+                  iconColor: AppColors.lightblue,
+                  icon: Icons.add,
                   onGo: () {
                     Navigator.push(
                       context,
@@ -937,10 +967,13 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: QuickActionCard(
                   title: 'File a Claim',
+                  textcolor: AppColors.green,
                   description:
                       'Our advisors handle all paperwork & follow-up — completely free.',
                   button: 'Go →',
-                  color: const Color(0xFF20C56A),
+                  bottonColor: AppColors.green,
+                  color: AppColors.green.withValues(alpha: 0.10),
+                  iconColor: AppColors.green,
                   icon: Icons.description_outlined,
                   onGo: () {
                     Navigator.push(
@@ -962,10 +995,13 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: QuickActionCard(
                   title: 'Talk to Advisor',
+                  textcolor: AppColors.orangeDark,
                   description:
                       'Free call with a certified advisor. No pressure, no timer.',
                   button: 'Go →',
-                  color: const Color(0xFFFFA000),
+                  bottonColor: AppColors.orangeDark,
+                  color: AppColors.orangeDark.withValues(alpha: 0.10),
+                  iconColor: AppColors.orangeDark,
                   icon: Icons.phone_outlined,
                   onGo: () {
                     Navigator.push(
@@ -983,11 +1019,14 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: QuickActionCard(
                   title: 'Get a Quote',
+                  textcolor: AppColors.pink,
                   description:
                       'Compare 40+ insurers in minutes. Best price, guaranteed.',
                   button: 'Go →',
-                  color: const Color(0xFFE83E9C),
-                  icon: Icons.show_chart_rounded,
+                  bottonColor: AppColors.pink,
+                  color: AppColors.pink.withValues(alpha: 0.10),
+                  iconColor: AppColors.pink,
+                  icon: Icons.show_chart_outlined,
                   onGo: () {
                     Navigator.push(
                       context,
@@ -1024,11 +1063,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       'EDUCATION',
-                      style: TextStyle(
+                      style: GoogleFonts.plusJakartaSans(
                         color: context.isDark
-                            ? const Color(0xFF536779)
+                            ? AppColors.slateGray
                             : const Color(0xFF69748B),
-                        fontSize: 9,
+                        fontSize: 11,
                         fontWeight: FontWeight.w700,
                         letterSpacing: .7,
                       ),
@@ -1038,12 +1077,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
                     Text(
                       'Watch & Learn',
-                      style: TextStyle(
+                      style: GoogleFonts.plusJakartaSans(
                         color: context.isDark
-                            ? const Color(0xFFF5F7FC)
+                            ? AppColors.whiteOffTone
                             : const Color(0xFF11172D),
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
@@ -1059,29 +1098,40 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   child: Container(
-                    height: 32,
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    width: 120,
+                    height: 38,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
-                      border: Border.all(color: context.accent, width: 1),
-                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: const Color(0x4D00B0FF),
+                        width: 1,
+                      ),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          Icons.menu_book_outlined,
-                          color: context.accent,
-                          size: 14,
+                          Icons.menu_book_rounded,
+                          color: context.isDark
+                              ? AppColors.orange
+                              : const Color(0xFF11172D),
+                          size: 16,
                         ),
-
-                        const SizedBox(width: 5),
-
+                        const SizedBox(width: 6),
                         Text(
                           'All videos',
-                          style: TextStyle(
-                            color: context.accent,
-                            fontSize: 9,
-                            fontWeight: FontWeight.w700,
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.plusJakartaSans(
+                            color: context.isDark
+                                ? AppColors.orange
+                                : const Color(0xFF11172D),
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ],
@@ -1095,7 +1145,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 10),
 
           SizedBox(
-            height: 171,
+            height: 194,
             child: ListView(
               scrollDirection: Axis.horizontal,
               clipBehavior: Clip.none,
@@ -1104,7 +1154,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   'HEALTH',
                   'What is a Deductible? (Plain English)',
                   '4:32',
-                  Icons.medical_services_outlined,
+                  imageUrl:
+                      "https://res.cloudinary.com/dzsl8v8yw/image/fetch/e_vibrance:100/c_limit,w_1920/f_auto/q_auto/v2069/https://d2cazmkfw8kdtj.cloudfront.net/Tour-Images/Final/IMG-Worlds-of-Adventure-4753/1760008208926_3_2.jpg?_a=BAVAZGID0",
                 ),
 
                 const SizedBox(width: 10),
@@ -1113,7 +1164,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   'TERM LIFE',
                   'How Much Term Cover Do You Actually Need?',
                   '5:10',
-                  Icons.phone_android_outlined,
+                  imageUrl:
+                      "https://res.cloudinary.com/dzsl8v8yw/image/fetch/e_vibrance:100/c_limit,w_1920/f_auto/q_auto/v2069/https://d2cazmkfw8kdtj.cloudfront.net/Tour-Images/Final/IMG-Worlds-of-Adventure-4753/1760008294043_3_2.jpg?_a=BAVAZGID0",
                 ),
 
                 const SizedBox(width: 10),
@@ -1122,7 +1174,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   'TERM LIFE',
                   'How Much Term Cover Do You Actually Need?',
                   '5:10',
-                  Icons.phone_android_outlined,
                 ),
 
                 const SizedBox(width: 10),
@@ -1131,7 +1182,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   'TERM LIFE',
                   'How Much Term Cover Do You Actually Need?',
                   '5:10',
-                  Icons.phone_android_outlined,
                 ),
               ],
             ),
@@ -1141,26 +1191,29 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _video(String category, String title, String duration, IconData icon) {
+  Widget _video(
+    String category,
+    String title,
+    String duration, {
+    String? imageUrl,
+  }) {
     return GestureDetector(
       onTap: () => Navigator.push(
         context,
         MaterialPageRoute(builder: (_) => const VideoDetailScreen()),
       ),
       child: Container(
-        width: 173,
-        height: 171,
+        width: 200,
+        height: 194,
         decoration: BoxDecoration(
-          color: context.isDark
-              ? const Color(0xFF00243E)
-              : const Color(0xFFF0F1FF),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: context.isDark
-                ? const Color(0xFF164A68)
-                : const Color(0xFFD0D2E8),
-            width: 1,
-          ),
+          color: context.isDark ? AppColors.darkNavy : const Color(0xFFF1F5F9),
+          borderRadius: BorderRadius.circular(14), // was 14
+          // border: Border.all(
+          //   color: context.isDark
+          //       ? const Color(0xFF164A68)
+          //       : const Color(0xFFD0D2E8),
+          //   width: 1,
+          // ),
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
@@ -1168,36 +1221,33 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             // ================= IMAGE =================
             SizedBox(
-              height: 88,
-              width: double.infinity,
+              height: 110,
+              width: 200,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  // Placeholder image area
-                  Container(
-                    width: double.infinity,
-                    height: double.infinity,
-                    color: context.isDark
-                        ? const Color(0xFF25333A)
-                        : const Color(0xFFD7D7DD),
-                    child: Icon(
-                      icon,
-                      size: 50,
-                      color: context.textSecondary.withOpacity(.35),
+                  if (imageUrl != null)
+                    Image.network(
+                      imageUrl,
+                      width: double.infinity,
+                      height: double.infinity,
+                      fit: BoxFit.cover,
+                    )
+                  else
+                    Container(
+                      width: double.infinity,
+                      height: double.infinity,
+                      color: context.isDark
+                          ? AppColors.grayLight
+                          : const Color(0xFFD7D7DD),
                     ),
-                  ),
 
-                  // PLAY
                   Container(
                     width: 34,
                     height: 34,
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(.22),
+                      color: Colors.white.withValues(alpha: 0.20),
                       shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Colors.white.withOpacity(.25),
-                        width: 1,
-                      ),
                     ),
                     child: const Icon(
                       Icons.play_arrow,
@@ -1206,24 +1256,22 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
 
-                  // DURATION
                   Positioned(
                     right: 6,
                     bottom: 5,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 5,
-                        vertical: 3,
-                      ),
+                      width: 41,
+                      height: 21,
+                      alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(.75),
+                        color: AppColors.black.withValues(alpha: 0.75),
                         borderRadius: BorderRadius.circular(5),
                       ),
                       child: Text(
                         duration,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 8,
+                        style: GoogleFonts.plusJakartaSans(
+                          color: AppColors.white,
+                          fontSize: 11,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -1234,40 +1282,45 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
 
             // ================= CONTENT =================
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(9, 8, 9, 7),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      category,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: context.accent,
-                        fontSize: 8,
-                        fontWeight: FontWeight.w800,
-                      ),
+            Container(
+              width: 198, // was 200
+              height: 82, // was 70
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    category.toUpperCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.inter(
+                      color: AppColors.orange,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      height: 15 / 10,
+                      letterSpacing: 0.5,
                     ),
+                  ),
 
-                    const SizedBox(height: 4),
+                  const SizedBox(height: 6),
 
-                    Text(
+                  Expanded(
+                    child: Text(
                       title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
+                      style: GoogleFonts.plusJakartaSans(
                         color: context.isDark
-                            ? const Color(0xFFF5F7FC)
+                            ? AppColors.white
                             : const Color(0xFF11172D),
-                        fontSize: 10,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        height: 1.25,
+                        height: 16.9 / 13,
+                        letterSpacing: 0,
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -1283,13 +1336,11 @@ class _HomeScreenState extends State<HomeScreen> {
         width: double.infinity,
         padding: const EdgeInsets.fromLTRB(17, 15, 17, 14),
         decoration: BoxDecoration(
-          color: context.isDark
-              ? const Color(0xFF00243E)
-              : const Color(0xFFF0F1FF),
+          color: context.isDark ? AppColors.darkNavy : const Color(0xFFF0F1FF),
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
             color: context.isDark
-                ? const Color(0xFF164A68)
+                ? AppColors.white.withValues(alpha: .07)
                 : const Color(0xFFD0D2E8),
             width: 1,
           ),
@@ -1303,11 +1354,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       'COVERAGE',
-                      style: TextStyle(
+                      style: GoogleFonts.plusJakartaSans(
                         color: context.isDark
-                            ? const Color(0xFF64778A)
+                            ? AppColors.slateGray
                             : const Color(0xFF69748B),
-                        fontSize: 10,
+                        fontSize: 11,
                         fontWeight: FontWeight.w700,
                         letterSpacing: .8,
                       ),
@@ -1315,12 +1366,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     const SizedBox(height: 4),
                     Text(
                       'Your Family',
-                      style: TextStyle(
+                      style: GoogleFonts.plusJakartaSans(
                         color: context.isDark
-                            ? const Color(0xFFF5F7FC)
+                            ? AppColors.white
                             : const Color(0xFF11172D),
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
@@ -1329,20 +1380,20 @@ class _HomeScreenState extends State<HomeScreen> {
                 const Spacer(),
 
                 Icon(
-                  Icons.people_outline,
+                  Icons.people_alt_sharp,
                   color: context.isDark
-                      ? const Color(0xFF91A4B5)
+                      ? AppColors.slateGray
                       : const Color(0xFF69748B),
                   size: 18,
                 ),
                 const SizedBox(width: 5),
                 Text(
                   '4 members',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     color: context.isDark
-                        ? const Color(0xFF91A4B5)
+                        ? AppColors.grayLight
                         : const Color(0xFF69748B),
-                    fontSize: 11,
+                    fontSize: 12,
                   ),
                 ),
               ],
@@ -1356,6 +1407,7 @@ class _HomeScreenState extends State<HomeScreen> {
               'Covered',
               true,
               Icons.person,
+              imageUrl: 'assets/image/man.png',
             ),
 
             _member(
@@ -1364,6 +1416,7 @@ class _HomeScreenState extends State<HomeScreen> {
               'Covered',
               true,
               Icons.person_2,
+              imageUrl: 'assets/image/aura.png',
             ),
 
             _member(
@@ -1372,6 +1425,7 @@ class _HomeScreenState extends State<HomeScreen> {
               'Covered',
               true,
               Icons.child_care,
+               imageUrl: 'assets/image/man.png',
             ),
 
             _member(
@@ -1380,6 +1434,7 @@ class _HomeScreenState extends State<HomeScreen> {
               'At risk',
               false,
               Icons.person_outline,
+               imageUrl: 'assets/image/aura.png',
             ),
           ],
         ),
@@ -1392,8 +1447,9 @@ class _HomeScreenState extends State<HomeScreen> {
     String relation,
     String status,
     bool covered,
-    IconData icon,
-  ) {
+    IconData icon, {
+    String? imageUrl,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 9),
       child: Row(
@@ -1407,13 +1463,31 @@ class _HomeScreenState extends State<HomeScreen> {
                   : const Color(0xFFE0E2EE),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(
-              icon,
-              color: context.isDark
-                  ? const Color(0xFF9BAFC0)
-                  : const Color(0xFF7B8498),
-              size: 22,
-            ),
+            clipBehavior: Clip.antiAlias,
+            child: imageUrl != null
+                ? Image.asset(
+                    imageUrl,
+                    width: 40,
+                    height: 40,
+                    fit: BoxFit.cover,
+
+                    errorBuilder: (context, error, stackTrace) {
+                      return Icon(
+                        icon,
+                        color: context.isDark
+                            ? const Color(0xFF9BAFC0)
+                            : const Color(0xFF7B8498),
+                        size: 22,
+                      );
+                    },
+                  )
+                : Icon(
+                    icon,
+                    color: context.isDark
+                        ? const Color(0xFF9BAFC0)
+                        : const Color(0xFF7B8498),
+                    size: 22,
+                  ),
           ),
 
           const SizedBox(width: 10),
@@ -1426,9 +1500,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
+                  style: GoogleFonts.plusJakartaSans(
                     color: context.isDark
-                        ? const Color(0xFFF5F7FC)
+                        ? AppColors.whiteOffTone
                         : const Color(0xFF11172D),
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -1441,11 +1515,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   relation,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
+                  style: GoogleFonts.plusJakartaSans(
                     color: context.isDark
-                        ? const Color(0xFF91A4B5)
+                        ? AppColors.grayLight
                         : const Color(0xFF69748B),
                     fontSize: 11,
+                    fontWeight: FontWeight.w400,
                   ),
                 ),
               ],
@@ -1455,21 +1530,23 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(width: 8),
 
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
             decoration: BoxDecoration(
               color: covered
-                  ? const Color(0xFF00B86B).withOpacity(.12)
-                  : const Color(0xFFFF4D5D).withOpacity(.12),
-              borderRadius: BorderRadius.circular(20),
+                  ? AppColors.green.withValues(alpha: 0.10) 
+                  :  AppColors.red.withValues(alpha: .12),
+              borderRadius: BorderRadius.circular(100),
             ),
             child: Text(
               status,
-              style: TextStyle(
+              style: GoogleFonts.plusJakartaSans(
                 color: covered
-                    ? const Color(0xFF00C96B)
+                    ? const Color(0xFF22C55E)
                     : const Color(0xFFFF4D5D),
-                fontSize: 10,
+                fontSize: 11,
                 fontWeight: FontWeight.w700,
+                height: 16.5 / 11, // line-height 16.5px
+                letterSpacing: 0.33,
               ),
             ),
           ),
@@ -1532,7 +1609,7 @@ class _ExplorePlanCardState extends State<_ExplorePlanCard>
   Widget build(BuildContext context) {
     return Container(
       width: 90,
-      height: 113,
+      height: 115,
       margin: const EdgeInsets.only(right: 12),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -1569,13 +1646,19 @@ class _ExplorePlanCardState extends State<_ExplorePlanCard>
   // ============================================================
 
   Widget _front(BuildContext context) {
+    final isDark = context.isDark;
     return Container(
       width: 90,
       height: 113,
       decoration: BoxDecoration(
-        color: context.card,
+        color: isDark ? AppColors.darkNavy : AppColors.black,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: context.cardBorder, width: 1),
+        border: Border.all(
+          color: isDark
+              ? AppColors.slateGray.withValues(alpha: 0.20)
+              : AppColors.black,
+          width: 1,
+        ),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -1587,8 +1670,8 @@ class _ExplorePlanCardState extends State<_ExplorePlanCard>
           Text(
             widget.title,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: context.textSecondary,
+            style: GoogleFonts.plusJakartaSans(
+              color: isDark ? AppColors.grayLight : AppColors.black,
               fontSize: 12,
               height: 1.15,
               fontWeight: FontWeight.w500,
@@ -1604,16 +1687,18 @@ class _ExplorePlanCardState extends State<_ExplorePlanCard>
   // ============================================================
 
   Widget _back(BuildContext context) {
+    final isDark = context.isDark;
     return Container(
       width: 90,
       height: 113,
       padding: const EdgeInsets.fromLTRB(8, 9, 8, 8),
       decoration: BoxDecoration(
-        color: context.isDark
-            ? const Color(0xFF171C45)
-            : const Color(0xFFE9E8FF),
+        color: isDark ? AppColors.deepnavypurple : AppColors.whiteOffTone,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: context.accent, width: 1),
+        border: Border.all(
+          color: isDark ? AppColors.indigoblue : AppColors.whiteOffTone,
+          width: 1,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1628,9 +1713,9 @@ class _ExplorePlanCardState extends State<_ExplorePlanCard>
                   widget.title.replaceAll('\n', ' '),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: context.textPrimary,
-                    fontSize: 11,
+                  style: GoogleFonts.plusJakartaSans(
+                    color: isDark ? AppColors.white : AppColors.whiteOffTone,
+                    fontSize: 12,
                     height: 1.1,
                     fontWeight: FontWeight.w700,
                   ),
@@ -1647,7 +1732,7 @@ class _ExplorePlanCardState extends State<_ExplorePlanCard>
               widget.description,
               maxLines: 4,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
+              style: GoogleFonts.plusJakartaSans(
                 color: context.textSecondary,
                 fontSize: 8,
                 height: 1.25,
@@ -1664,13 +1749,15 @@ class _ExplorePlanCardState extends State<_ExplorePlanCard>
               height: 27,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: context.accent,
+                color: isDark
+                    ? AppColors.lightblue
+                    : AppColors.grayLight.withValues(alpha: 0.33),
                 borderRadius: BorderRadius.circular(8),
               ),
               alignment: Alignment.center,
-              child: const Text(
+              child: Text(
                 'Get Quote →',
-                style: TextStyle(
+                style: GoogleFonts.plusJakartaSans(
                   color: Colors.white,
                   fontSize: 8.5,
                   fontWeight: FontWeight.w700,

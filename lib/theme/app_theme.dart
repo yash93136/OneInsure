@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oneinsure/widgets/appcolor.dart';
 
 class AppTheme {
   AppTheme._();
@@ -225,7 +226,7 @@ extension ThemeColors on BuildContext {
   Color get cardBorder =>
       isDark ? AppTheme.darkCardBorder : AppTheme.lightCardBorder;
 
-  Color get accent => isDark ? AppTheme.darkAccent : AppTheme.lightAccent;
+  Color get accent => isDark ? AppTheme.darkAccent : AppTheme.darkAccent;
 
   Color get accentDim =>
       isDark ? AppTheme.darkAccentDim : AppTheme.lightAccentDim;
@@ -238,7 +239,7 @@ extension ThemeColors on BuildContext {
   Color get textSecondary =>
       isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary;
 
-  Color get onAccent => isDark ? Colors.black : Colors.white;
+  Color get onAccent => isDark ? AppColors.white : AppColors.black;
 
   Color get success => AppTheme.success;
 

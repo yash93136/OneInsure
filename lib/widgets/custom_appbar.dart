@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:oneinsure/screens/adviso_rlist_screen.dart';
 import 'package:oneinsure/theme/app_theme.dart';
+import 'package:oneinsure/widgets/appcolor.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget title;
@@ -18,12 +20,12 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showBottomDivider = false,
   });
 
-  /// Simple text title variant (e.g. "Your Vault")
+  /// Simple text title variant
   factory CustomAppBar.simple({
     Key? key,
     required String text,
     double toolbarHeight = 72,
-    double titleSpacing = 20,
+    double titleSpacing = 30,
     bool showBottomDivider = true,
     required BuildContext context,
   }) {
@@ -34,57 +36,74 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       showBottomDivider: showBottomDivider,
       title: Text(
         text,
-        style: TextStyle(
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: GoogleFonts.plusJakartaSans(
           color: context.textPrimary,
           fontSize: 20,
           fontWeight: FontWeight.w800,
+          height: 1.2,
         ),
       ),
     );
   }
 
-  /// Logo + brand name variant (e.g. "OneInsure")
+  /// Logo + brand name variant
+  
   factory CustomAppBar.brand({
     Key? key,
-    double toolbarHeight = 55,
-    double titleSpacing = 17,
+    double toolbarHeight = 67,
+    double titleSpacing = 30,
     required BuildContext context,
   }) {
+    final isDark = context.isDark;
+
     return CustomAppBar(
       key: key,
       toolbarHeight: toolbarHeight,
       titleSpacing: titleSpacing,
+      showBottomDivider: true,
       title: Row(
-        mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 29,
-            height: 29,
+            width: 32,
+            height: 32,
             decoration: BoxDecoration(
-              color: context.accent,
-              borderRadius: BorderRadius.circular(8),
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color(0xFF4FA8FF),
+                  Color(0xFF7B5CFA),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(9),
             ),
             child: const Icon(
-              Icons.lightbulb_outline_rounded,
+              Icons.vpn_key_outlined,
               color: Colors.white,
-              size: 19,
+              size: 18,
             ),
           ),
+
           const SizedBox(width: 8),
+
           RichText(
             text: TextSpan(
               children: [
                 TextSpan(
                   text: 'One',
-                  style: TextStyle(
-                    color: context.textPrimary,
+                  style: GoogleFonts.plusJakartaSans(
+                     color: isDark
+                ?AppColors.white
+                : AppColors.black,
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
                 TextSpan(
                   text: 'Insure',
-                  style: TextStyle(
+                  style: GoogleFonts.plusJakartaSans(
                     color: context.accent,
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
@@ -102,19 +121,28 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       elevation: 0,
+      scrolledUnderElevation: 0,
       surfaceTintColor: Colors.transparent,
+
+     
+
       automaticallyImplyLeading: false,
+
       toolbarHeight: toolbarHeight,
+
       titleSpacing: titleSpacing,
+
       title: title,
+
       actions: showAdvisorButton
           ? [
               Padding(
-                padding: const EdgeInsets.only(right: 16),
+                padding: const EdgeInsets.only(right: 25),
                 child: _AdvisorButton(),
               ),
             ]
           : null,
+
       bottom: showBottomDivider
           ? PreferredSize(
               preferredSize: const Size.fromHeight(1),
@@ -128,8 +156,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize =>
-      Size.fromHeight(toolbarHeight + (showBottomDivider ? 1 : 0));
+  Size get preferredSize {
+    return Size.fromHeight(
+      toolbarHeight + (showBottomDivider ? 1 : 0),
+    );
+  }
 }
 
 class _AdvisorButton extends StatelessWidget {
@@ -137,31 +168,69 @@ class _AdvisorButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton.icon(
-      onPressed: () => Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => const AdvisorListScreen()),
-      ),
-      icon: Icon(Icons.phone_outlined, color: context.textPrimary, size: 19),
-      label: Text(
-        'Talk to advisor',
-        style: TextStyle(
-          color: context.textPrimary,
-          fontSize: 13,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-      style: ElevatedButton.styleFrom(
-        backgroundColor: context.isDark
-            ? const Color(0xFF141E35) // Dark
-            : const Color(0xFFE9EEF5), // Light
-        elevation: 0,
-        minimumSize: Size.zero,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: BorderSide(color: Colors.white.withOpacity(0.12)),
+    final isDark = context.isDark;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => const AdvisorListScreen(),
+            ),
+          );
+        },
+        child: Container(
+         
+          padding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 7,
+          ),
+          decoration: BoxDecoration(
+             color: isDark
+                ?AppColors.darknavyblue
+                : AppColors.whiteOffTone,
+            // color: const Color(0xFF131C33),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+               color: isDark
+                ?AppColors.grayLight.withValues(alpha: 0.33)
+                : AppColors.grayLight.withValues(alpha: 0.33),
+              width: 1,
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+               Icon(
+                Icons.phone_outlined,
+                 color: isDark
+                ?AppColors.white
+                : AppColors.black,
+                size: 15,
+              ),
+
+              const SizedBox(width: 6),
+
+              Flexible(
+                child: Text(
+                  'Talk to advisor',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.plusJakartaSans(
+                   color: isDark
+                ?AppColors.white
+                : AppColors.black,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    height: 18 / 12,
+                    letterSpacing: 0,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

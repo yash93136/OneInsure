@@ -1,13 +1,19 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:oneinsure/theme/app_theme.dart';
+import 'package:oneinsure/widgets/appcolor.dart';
 
 class QuickActionCard extends StatefulWidget {
   final String title;
   final String description;
   final String button;
+  final Color textcolor;
   final Color color;
+  final Color? iconColor;
+  final Color bottonColor;
+  
   final IconData icon;
   final VoidCallback onGo;
 
@@ -17,6 +23,9 @@ class QuickActionCard extends StatefulWidget {
     required this.description,
     required this.button,
     required this.color,
+    this.iconColor,
+    required this.bottonColor,
+    required this.textcolor,
     required this.icon,
     required this.onGo,
   });
@@ -94,12 +103,14 @@ class _QuickActionCardState extends State<QuickActionCard>
   // ============================================================
 
   Widget _buildFront(BuildContext context) {
+    final Color iconTint = widget.iconColor ?? widget.color;
+
     return Container(
       height: 145,
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(17, 17, 17, 15),
       decoration: BoxDecoration(
-        color: context.isDark ? const Color(0xFF00243E) : context.card,
+        color: context.isDark ? AppColors.darkNavy : context.card,
         borderRadius: BorderRadius.circular(17),
         border: context.isDark
             ? const Border(top: BorderSide(color: Color(0x12FFFFFF), width: 1))
@@ -108,20 +119,16 @@ class _QuickActionCardState extends State<QuickActionCard>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ICON
           Container(
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: widget.color.withOpacity(.12),
+              color: iconTint.withOpacity(.12),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Icon(widget.icon, color: widget.color, size: 27),
+            child: Icon(widget.icon, color: iconTint, size: 27),
           ),
-
           const Spacer(),
-
-          // TITLE
           Text(
             widget.title,
             maxLines: 1,
@@ -159,8 +166,8 @@ class _QuickActionCardState extends State<QuickActionCard>
             widget.title,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: Colors.white,
+            style:  TextStyle(
+              color: widget.textcolor,
               fontSize: 14,
               height: 1.1,
               fontWeight: FontWeight.w800,
@@ -175,9 +182,9 @@ class _QuickActionCardState extends State<QuickActionCard>
               widget.description,
               maxLines: 4,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: Colors.white.withOpacity(.90),
-                fontSize: 10,
+              style: GoogleFonts.inter(
+                color: AppColors.grayLight,
+                fontSize: 11,
                 height: 1.35,
                 fontWeight: FontWeight.w400,
               ),
@@ -196,7 +203,7 @@ class _QuickActionCardState extends State<QuickActionCard>
                 height: 35,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(.08),
+                  color: widget.bottonColor,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 alignment: Alignment.center,
