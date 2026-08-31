@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../theme/app_theme.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:oneinsure/theme/app_theme.dart';
+import 'package:oneinsure/widgets/appcolor.dart';
 
-/// Top logo: gradient key icon + "OneInsure" wordmark
 class OneInsureLogo extends StatelessWidget {
   const OneInsureLogo({super.key});
 
@@ -15,25 +16,32 @@ class OneInsureLogo extends StatelessWidget {
           height: 44,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
-            gradient: const LinearGradient(
-              colors: [Color(0xFF7C7CF0), Color(0xFF5B6EF5)],
+            gradient: LinearGradient(
+              colors: [AppColors.lightPurple, AppColors.blueLight],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
           ),
-          child: const Icon(Icons.vpn_key_rounded, color: Colors.white, size: 22),
+          child: const Icon(
+            Icons.vpn_key_rounded,
+            color: AppColors.white,
+            size: 22,
+          ),
         ),
         const SizedBox(width: 12),
         RichText(
           text: TextSpan(
-            style: TextStyle(
+            style: GoogleFonts.plusJakartaSans(
               fontSize: 22,
               fontWeight: FontWeight.w800,
-              color: context.textPrimary,
+              color: context.isDark ? AppColors.white : AppColors.black,
             ),
             children: [
               const TextSpan(text: 'One'),
-              TextSpan(text: 'Insure', style: TextStyle(color: context.accent)),
+              TextSpan(
+                text: 'Insure',
+                style: TextStyle(color: context.accent),
+              ),
             ],
           ),
         ),
@@ -111,15 +119,15 @@ class PrimaryButton extends StatelessWidget {
         color: _enabled
             ? context.accent
             : (context.isDark
-                ? const Color(0xFF2A2A2A)
-                : const Color(0xFFE8E8E8)),
+                  ? AppColors.darknavyblue
+                  : AppColors.whiteOffTone),
         borderRadius: BorderRadius.circular(16),
         border: _enabled
             ? null
             : Border.all(
                 color: context.isDark
-                    ? const Color(0xFF3A3A3A)
-                    : const Color(0xFFD0D0D0),
+                    ? AppColors.slateGray
+                    : AppColors.grayLight,
               ),
       ),
       child: Material(
@@ -133,14 +141,14 @@ class PrimaryButton extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: TextStyle(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
                   color: _enabled
-                      ? (context.isDark ? Colors.black87 : Colors.white)
+                      ? (context.isDark ? AppColors.black : AppColors.white)
                       : (context.isDark
-                          ? const Color(0xFF555555)
-                          : const Color(0xFFAAAAAA)),
+                            ? AppColors.slateGray
+                            : AppColors.grayLight),
                 ),
               ),
               if (icon != null && _enabled) ...[
@@ -148,7 +156,7 @@ class PrimaryButton extends StatelessWidget {
                 Icon(
                   icon,
                   size: 18,
-                  color: context.isDark ? Colors.black87 : Colors.white,
+                  color: context.isDark ? AppColors.black : AppColors.white,
                 ),
               ],
             ],
@@ -183,7 +191,9 @@ class InfoBanner extends StatelessWidget {
             : context.card,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: highlighted ? context.accent.withOpacity(0.4) : context.cardBorder,
+          color: highlighted
+              ? context.accent.withOpacity(0.4)
+              : context.cardBorder,
         ),
       ),
       child: Row(
@@ -194,7 +204,7 @@ class InfoBanner extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: TextStyle(
+              style: GoogleFonts.plusJakartaSans(
                 color: highlighted ? context.accent : context.textSecondary,
                 fontSize: 13.5,
                 height: 1.4,
@@ -230,7 +240,9 @@ class SectionCard extends StatelessWidget {
         color: context.card,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: highlightBorder ? context.accent.withOpacity(0.5) : context.cardBorder,
+          color: highlightBorder
+              ? context.accent.withOpacity(0.5)
+              : context.cardBorder,
         ),
       ),
       child: Column(
@@ -251,9 +263,9 @@ class StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
+        color: color.withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
@@ -267,9 +279,9 @@ class StatusBadge extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             label,
-            style: TextStyle(
+            style: GoogleFonts.plusJakartaSans(
               color: color,
-              fontSize: 12.5,
+              fontSize: 11,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -306,7 +318,9 @@ class FilterChipsRow extends StatelessWidget {
             onTap: () => onSelected(option),
             child: Container(
               height: 42,
-              margin: EdgeInsets.only(right: e.key < options.length - 1 ? 10 : 0),
+              margin: EdgeInsets.only(
+                right: e.key < options.length - 1 ? 10 : 0,
+              ),
               alignment: Alignment.center,
               padding: const EdgeInsets.symmetric(horizontal: 18),
               decoration: BoxDecoration(
@@ -320,10 +334,8 @@ class FilterChipsRow extends StatelessWidget {
                 emojiMap != null && emojiMap![option] != null
                     ? '${emojiMap![option]}  $option'
                     : option,
-                style: TextStyle(
-                  color: isSelected
-                      ? (context.isDark ? Colors.black87 : Colors.white)
-                      : context.textSecondary,
+                style: GoogleFonts.plusJakartaSans(
+                  color: isSelected ? AppColors.white : context.textSecondary,
                   fontWeight: FontWeight.w600,
                   fontSize: 13.5,
                 ),
@@ -356,13 +368,19 @@ class ToggleRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: TextStyle(color: context.textPrimary, fontSize: 15)),
+          Text(
+            label,
+            style: GoogleFonts.plusJakartaSans(
+              color: context.isDark ? AppColors.white : AppColors.black,
+              fontSize: 15,
+            ),
+          ),
           Switch(
             value: value,
             onChanged: onChanged,
-            activeColor: context.isDark ? Colors.black87 : Colors.white,
+            activeColor: context.isDark ? AppColors.black : AppColors.white,
             activeTrackColor: context.accent,
-            inactiveThumbColor: Colors.white,
+            inactiveThumbColor: AppColors.white,
             inactiveTrackColor: context.cardBorder,
           ),
         ],
@@ -434,20 +452,18 @@ class AppTextField extends StatelessWidget {
               keyboardType: keyboardType,
               maxLength: maxLength,
               inputFormatters: inputFormatters,
-              style: TextStyle(
-                color: context.textPrimary,
+              style: GoogleFonts.plusJakartaSans(
+                color: context.isDark ? AppColors.white : AppColors.black,
                 fontSize: 16,
               ),
               decoration: InputDecoration(
                 hintText: hint,
-                hintStyle: TextStyle(
+                hintStyle: GoogleFonts.plusJakartaSans(
                   color: context.textSecondary,
                 ),
                 border: InputBorder.none,
                 counterText: '',
-                contentPadding: const EdgeInsets.symmetric(
-                  vertical: 18,
-                ),
+                contentPadding: const EdgeInsets.symmetric(vertical: 18),
               ),
             ),
           ),

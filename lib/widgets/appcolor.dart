@@ -36,7 +36,6 @@ class AppColors {
   static const Color whiteOffTone = Color(0xFFF1F5F9);
 
   // BLACK / DARK NAVY
-  static const Color darkSlateBlue = Color(0xFF131C33);
   static const Color darkNavy = Color(0xFF00243E);
 
   // GRAY / SLATE

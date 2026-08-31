@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:oneinsure/screens/adviso_rlist_screen.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:oneinsure/widgets/appcolor.dart';
+import 'package:oneinsure/widgets/custom_appbar.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common_widgets.dart';
 import '../policy/add_policy_screen.dart';
@@ -8,7 +10,7 @@ class PolicyItem {
   final String emoji;
   final String name;
   final String issuer;
-  final String status; // Active | Expiring Soon | Expired
+  final String status;
   final String cover;
   final String premium;
   final String renewsOn;
@@ -83,13 +85,13 @@ class _VaultScreenState extends State<VaultScreen> {
   Color _statusColor(String status) {
     switch (status) {
       case 'Active':
-        return const Color(0xFF34C989);
+        return AppColors.green;
       case 'Expiring Soon':
-        return const Color(0xFFF5A623);
+        return AppColors.orange;
       case 'Expired':
-        return const Color(0xFFEF5455);
+        return AppColors.red;
       default:
-        return Colors.grey;
+        return AppColors.grayLight;
     }
   }
 
@@ -117,72 +119,10 @@ class _VaultScreenState extends State<VaultScreen> {
         ),
         backgroundColor: context.accent,
         shape: const CircleBorder(),
-        child: const Icon(Icons.add_rounded, color: Colors.white),
+        child: const Icon(Icons.add_rounded, color: AppColors.white),
       ),
 
-      appBar: AppBar(
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
-        automaticallyImplyLeading: false,
-        toolbarHeight: 72,
-        titleSpacing: 20,
-
-        title: Text(
-          'Your Vault',
-          style: TextStyle(
-            color: context.textPrimary,
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: ElevatedButton.icon(
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const AdvisorListScreen()),
-              ),
-              icon: Icon(
-                Icons.phone_outlined,
-                color: context.textPrimary,
-                size: 19,
-              ),
-              label: Text(
-                'Talk to advisor',
-                style: TextStyle(
-                  color: context.textPrimary,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: context.isDark
-                    ? const Color(0xFF141E35) // Dark
-                    : const Color(0xFFE9EEF5), // Light
-                elevation: 0,
-                minimumSize: Size.zero,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  side: BorderSide(color: Colors.white.withOpacity(0.12)),
-                ),
-              ),
-            ),
-          ),
-        ],
-
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(1),
-          child: Container(height: 1, color: Colors.white.withOpacity(0.10)),
-        ),
-      ),
-
+      appBar: CustomAppBar.simple(text: 'Your Vault', context: context),
       body: Column(
         children: [
           const SizedBox(height: 16),
@@ -244,13 +184,12 @@ class _VaultScreenState extends State<VaultScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: context.isDark
-            ? const Color(0xFF00243E) // Dark
-            : const Color(0xFFF5F8FC), // Light
+            ? AppColors
+                  .darkNavy // Dark
+            : AppColors.whiteOffTone, // Light
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: context.isDark
-              ? const Color(0xFF17435A)
-              : const Color(0xFFDCE3EC),
+          color: context.isDark ? AppColors.darknavyblue : AppColors.grayLight,
         ),
       ),
       child: Column(
@@ -258,21 +197,27 @@ class _VaultScreenState extends State<VaultScreen> {
           Row(
             children: [
               Container(
-                width: 46,
-                height: 46,
+                width: 44,
+                height: 44,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: context.isDark
-                      ? const Color(0xFF141E35)
-                      : const Color(0xFFE9EEF5),
+                      ? AppColors.darknavyblue
+                      : AppColors.whiteOffTone,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: context.isDark
-                        ? const Color(0xFF263552)
-                        : const Color(0xFFD5DDE8),
+                        ? AppColors.white.withValues(alpha: 0.07)
+                        : AppColors.grayLight,
                   ),
                 ),
-                child: Text(p.emoji, style: const TextStyle(fontSize: 22)),
+                child: Text(
+                  p.emoji,
+                  style: GoogleFonts.inter(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
               ),
 
               const SizedBox(width: 14),
@@ -285,9 +230,11 @@ class _VaultScreenState extends State<VaultScreen> {
                       p.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: context.textPrimary,
-                        fontSize: 16,
+                      style: GoogleFonts.plusJakartaSans(
+                        color: context.isDark
+                            ? AppColors.whiteOffTone
+                            : AppColors.black,
+                        fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -296,9 +243,10 @@ class _VaultScreenState extends State<VaultScreen> {
 
                     Text(
                       p.issuer,
-                      style: TextStyle(
+                      style: GoogleFonts.inter(
                         color: context.textSecondary,
-                        fontSize: 13,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
                       ),
                     ),
                   ],
@@ -325,8 +273,8 @@ class _VaultScreenState extends State<VaultScreen> {
 
           Divider(
             color: context.isDark
-                ? const Color(0xFF17435A)
-                : const Color(0xFFDCE3EC),
+                ? AppColors.white.withValues(alpha: 0.07)
+                : AppColors.grayLight,
             height: 1,
           ),
 
@@ -338,16 +286,21 @@ class _VaultScreenState extends State<VaultScreen> {
               Row(
                 children: [
                   Icon(
-                    Icons.calendar_today_rounded,
+                    Icons.calendar_today_outlined,
                     size: 14,
-                    color: context.textSecondary,
+                    color: context.isDark
+                        ? AppColors.slateGray
+                        : const Color(0xFFD0D2E8),
                   ),
                   const SizedBox(width: 6),
                   Text(
                     'Renews ${p.renewsOn}',
-                    style: TextStyle(
-                      color: context.textSecondary,
-                      fontSize: 12.5,
+                    style: GoogleFonts.inter(
+                      color: context.isDark
+                          ? AppColors.grayLight
+                          : const Color(0xFFD0D2E8),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
                 ],
@@ -355,7 +308,11 @@ class _VaultScreenState extends State<VaultScreen> {
 
               Text(
                 'Added by ${p.addedBy}',
-                style: TextStyle(color: context.textSecondary, fontSize: 12.5),
+                style: GoogleFonts.inter(
+                  color: context.textSecondary,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w400,
+                ),
               ),
             ],
           ),
@@ -365,17 +322,21 @@ class _VaultScreenState extends State<VaultScreen> {
   }
 
   Widget _statBox(BuildContext context, String label, String value) {
+    // Split value into main amount and trailing unit (e.g. "₹25K" + "/yr")
+    final slashIndex = value.indexOf('/');
+    final hasUnit = slashIndex != -1;
+    final amountPart = hasUnit ? value.substring(0, slashIndex) : value;
+    final unitPart = hasUnit ? value.substring(slashIndex) : '';
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.fromLTRB(12, 15, 0, 15),
       decoration: BoxDecoration(
-        color: context.isDark
-            ? const Color(0xFF141E35)
-            : const Color(0xFFE9EEF5),
+        color: context.isDark ? AppColors.darknavyblue : AppColors.whiteOffTone,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: context.isDark
-              ? const Color(0xFF263552)
-              : const Color(0xFFD5DDE8),
+              ? AppColors.white.withValues(alpha: 0.07)
+              : AppColors.grayLight,
         ),
       ),
       child: Column(
@@ -383,22 +344,37 @@ class _VaultScreenState extends State<VaultScreen> {
         children: [
           Text(
             label,
-            style: TextStyle(
-              color: context.textSecondary,
-              fontSize: 11,
+            style: GoogleFonts.plusJakartaSans(
+              color: AppColors.slateGray,
+              fontSize: 10,
               letterSpacing: 0.5,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
             ),
           ),
 
           const SizedBox(height: 4),
 
-          Text(
-            value,
-            style: TextStyle(
-              color: context.textPrimary,
-              fontSize: 17,
-              fontWeight: FontWeight.w800,
+          RichText(
+            text: TextSpan(
+              children: [
+                TextSpan(
+                  text: amountPart,
+                  style: GoogleFonts.plusJakartaSans(
+                    color: context.isDark ? AppColors.white : AppColors.black,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                if (hasUnit)
+                  TextSpan(
+                    text: unitPart,
+                    style: GoogleFonts.plusJakartaSans(
+                      color: AppColors.slateGray,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+              ],
             ),
           ),
         ],

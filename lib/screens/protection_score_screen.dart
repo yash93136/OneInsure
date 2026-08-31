@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:oneinsure/screens/auth/almost_there_screen.dart';
 import 'package:oneinsure/screens/main_screens/home_screen.dart';
+import 'package:oneinsure/widgets/custom_appbar.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common_widgets.dart';
 
@@ -45,7 +46,7 @@ class _ProtectionScoreScreenState extends State<ProtectionScoreScreen> {
           padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
           child: Column(
             children: [
-              const OneInsureLogo(),
+               CustomAppBar.simple(text: ',', context: context),
               const SizedBox(height: 16),
               Center(
                 child: Text(
