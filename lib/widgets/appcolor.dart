@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
-
 //  color: context.isDark
-//                 ? const Color(0xFF164A68)
-//                 : const Color(0xFFD0D2E8),
+//                 ?  AppColors.
+//                 :  AppColors.
 class AppColors {
   // black
   static const Color black = Color(0xFF000000);
@@ -11,7 +10,7 @@ class AppColors {
   // ORANGE
   static const Color orange = Color(0xFFF5A011);
   static const Color orangeDark = Color(0xFFF59E0B);
-  static const Color orangeTransparent10 = Color(0x1AF59E0B); 
+  static const Color orangeTransparent10 = Color(0x1AF59E0B);
   static const Color amberOrange20 = Color(0x33F59E0B);
 
   // BLUE
@@ -23,13 +22,11 @@ class AppColors {
   static const Color indigoblue = Color(0x4D6C6FFF);
   static const Color cyanBlue40 = Color(0x4000B0FF);
 
-
   // PURPLE
   static const Color purple = Color(0xFF7B5CFA);
-  static const Color lightPurple = Color(0x666C6FFF); 
+  static const Color lightPurple = Color(0x666C6FFF);
   static const Color purpleTransparent6 = Color(0x0F6C6FFF);
   static const Color deepnavypurple = Color(0xFF1A1F45);
-
 
   // WHITE
   static const Color white = Color(0xFFFFFFFF);
@@ -52,6 +49,6 @@ class AppColors {
   // RED
   static const Color red = Color(0xFFEF4444);
   static const Color redBg = Color(0xFFFDE9E9);
- // Pink
+  // Pink
   static const Color pink = Color(0xFFEC4899);
 }
