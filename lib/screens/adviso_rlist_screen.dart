@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:oneinsure/data/mock_advisors.dart';
 import 'package:oneinsure/screens/ai_chat_screen.dart';
 import 'package:oneinsure/widgets/advisor_card.dart';
+import 'package:oneinsure/widgets/customappbarwidget.dart';
 import 'package:oneinsure/widgets/section_chip.dart';
 import '../theme/app_theme.dart';
 
@@ -29,62 +30,13 @@ class _AdvisorListScreenState extends State<AdvisorListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-    automaticallyImplyLeading: false,
-    backgroundColor: context.bg,
-    surfaceTintColor: Colors.transparent,
-
-    title: Row(
-      children: [
-        // Custom Back Button
-        GestureDetector(
-          onTap: () => Navigator.maybePop(context),
-          child: Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: context.card,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(
-                color: context.cardBorder,
-                width: 1.5,
-              ),
-            ),
-            child: Icon(
-              Icons.arrow_back_rounded,
-              color: context.textPrimary,
-              size: 20,
-            ),
-          ),
-        ),
-    
-        const SizedBox(width: 20),
-    
-        Expanded(
-          child: Text(
-            'Talk to an Advisor',
-            style: TextStyle(
-              color: context.textPrimary,
-              fontSize: 20,
-              fontWeight: FontWeight.w500,
-              height: 1.1,
-            ),
-          ),
-        ),
-      ],
-    ),
-    bottom: PreferredSize(
-      preferredSize: const Size.fromHeight(1),
-      child: Container(
-        height: 1,
-        color: context.cardBorder.withOpacity(0.35),
+      appBar:CustomAppBarWidget(
+        title: 'Talk to an Advisor',
+        onBack: () => Navigator.pop(context),
       ),
-    ),
-  ),
       body: SafeArea(
         child: Column(
           children: [
-           
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
@@ -139,10 +91,6 @@ class _AdvisorListScreenState extends State<AdvisorListScreen> {
     );
   }
 
- 
-
- 
-
   Widget _sectionLabel(BuildContext context, String text) {
     return Text(
       text,
@@ -157,7 +105,6 @@ class _AdvisorListScreenState extends State<AdvisorListScreen> {
 
   Widget _freeCard(BuildContext context) {
     return Container(
-      
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: context.isDark ? const Color(0xFF1B2712) : context.card,
