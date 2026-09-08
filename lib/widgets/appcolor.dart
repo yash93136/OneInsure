@@ -21,6 +21,7 @@ class AppColors {
   static const Color skyblue = Color(0x4D00B0FF);
   static const Color indigoblue = Color(0x4D6C6FFF);
   static const Color cyanBlue40 = Color(0x4000B0FF);
+  static const Color darkblue = Color(0xFF0D1325);
 
   // PURPLE
   static const Color purple = Color(0xFF7B5CFA);
@@ -45,6 +46,7 @@ class AppColors {
   static const Color greenBg = Color(0xFFE3FBEA);
   static const Color darkolivegreen = Color(0xFF1A2410);
   static const Color deepolivegreen = Color(0xFF141E0D);
+  static const Color deepgreenblack = Color(0xFF111A0C);
 
   // RED
   static const Color red = Color(0xFFEF4444);

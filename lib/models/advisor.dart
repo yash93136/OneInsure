@@ -13,6 +13,7 @@ class Advisor {
   /// True for advisors who don't take instant chat/call — they only
   /// offer slot booking (see "Vikram Singh" in the design).
   final bool bookOnly;
+  final String? assetImage;
 
   const Advisor({
     required this.name,
@@ -24,6 +25,7 @@ class Advisor {
     required this.languages,
     this.online = true,
     this.bookOnly = false,
+    this.assetImage,
   });
 
   String get initials {

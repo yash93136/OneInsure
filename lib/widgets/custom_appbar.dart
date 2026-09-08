@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:oneinsure/screens/adviso_rlist_screen.dart';
+import 'package:oneinsure/screens/talk_to_advisor_screen.dart';
 import 'package:oneinsure/theme/app_theme.dart';
 import 'package:oneinsure/widgets/appcolor.dart';
 

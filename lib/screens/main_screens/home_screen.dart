@@ -11,7 +11,7 @@ import 'package:oneinsure/widgets/appcolor.dart';
 import 'package:oneinsure/widgets/custom_appbar.dart';
 import 'package:oneinsure/widgets/expert_card.dart';
 import 'package:oneinsure/widgets/quickaction_card.dart';
-import '../adviso_rlist_screen.dart';
+import '../talk_to_advisor_screen.dart';
 import '../video_detail/video_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
